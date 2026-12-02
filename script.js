@@ -34,9 +34,11 @@ if (yearEl) {
 document.addEventListener('DOMContentLoaded', () => {
   const video = document.querySelector('.hero-media video');
   if (video) {
+    // Ensure video plays smoothly
     const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(error => {
+        // Auto-play prevented by browser
         console.log("Video autoplay prevented by browser.", error);
       });
     }
