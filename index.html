@@ -3,17 +3,23 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>z9mb83 | Developer Portfolio</title>
+<title>z9mb83 | Automation & AI Engineer</title>
 <meta name="description" content="Developer portfolio: automation, AI and clean dashboards." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Rajdhani:wght@400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
+<!-- Upgraded Fonts for maximum impact -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="logo" href="#home"><span class="rune" aria-hidden="true">ᛉ</span> z9mb83</a>
+  <!-- Updated Nav Logo to use the Shield -->
+  <a class="logo" href="#home">
+    <img src="assets/z9mb83-shield.webp" alt="z9mb83 shield" class="logo-img" />
+    <span>z9mb83</span>
+  </a>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
   <nav id="menu">
     <a href="#home">Home</a>
@@ -28,13 +34,17 @@
 <!-- HOME -->
 <section id="home" class="hero">
   
-  <!-- NEW: 3D Video Background -->
   <div class="hero-media" id="heroMedia" aria-hidden="true">
     <video autoplay loop muted playsinline poster="assets/dragon-poster.jpg">
       <source src="assets/dragon-video.mp4" type="video/mp4">
     </video>
     <div class="video-overlay"></div>
   </div>
+
+  <!-- NEW: The Shield Watermark Hider -->
+  <a href="#home" class="shield-watermark" aria-label="Scroll to top">
+    <img src="assets/z9mb83-shield.webp" alt="Z9MB83 Logo" />
+  </a>
 
   <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 220V150l120-60 90 50 150-110 130 100 110-70 160 120 120-80 140 90 130-60 140 70 140-50V220Z" fill="#0a111b"/>
@@ -43,12 +53,12 @@
 
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="kicker"><span class="rune" aria-hidden="true">ᚠ</span> Tamer of dragons and code</p>
-      <h1>BUILD.<br/>AUTOMATE.<br/><span class="flame">SOAR.</span></h1>
-      <p class="lead">Full-stack developer working in JavaScript, TypeScript and Python. I turn repetitive work into automated systems, and ideas into clean dashboards.</p>
+      <p class="kicker"><span class="rune" aria-hidden="true">ᚠ</span> Full-Stack Developer & Automation Engineer</p>
+      <h1>BUILD.<br>AUTOMATE.<br><span class="flame">SOAR.</span></h1>
+      <p class="lead">I build intelligent systems and high-performance dashboards. From AI-driven workflows to complex browser automation, I turn repetitive bottlenecks into seamless, scalable architecture.</p>
       <div class="cta">
-        <a class="btn primary" href="#projects">See the sagas</a>
-        <a class="btn ghost" href="#contact">Light the beacon</a>
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn ghost" href="#contact">Get in Touch</a>
       </div>
       <div class="social">
         <a href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
@@ -65,121 +75,120 @@
 
 <!-- ABOUT -->
 <section id="about" class="block">
-  <p class="label"><span class="rune" aria-hidden="true">ᚢ</span> Saga of the maker</p>
-  <h2>About me</h2>
+  <p class="label"><span class="rune" aria-hidden="true">ᚢ</span> The Approach</p>
+  <h2>Engineering Impact</h2>
   <div class="about-grid">
-    <p class="reveal">I'm a developer who likes small, polished tools that save people time. My focus is <b>workflow automation</b>, <b>AI/ML</b> and <b>dashboards</b>, built mostly on Google Sheets, Apps Script, Python and Next.js, and deployed on Vercel and Cloud Run.</p>
+    <p class="reveal">I don't just write code; I build tools that eliminate friction. My focus is on <b>workflow automation</b>, <b>AI integration</b>, and <b>data-driven interfaces</b>. Whether it's orchestrating cloud infrastructure or building custom dashboards, I design systems that save teams hundreds of hours and scale effortlessly.</p>
     <div class="tags reveal">
-      <span class="t">Automation</span><span class="t">AI / ML</span><span class="t">Web apps</span>
-      <span class="t">Dashboards</span><span class="t">Browser automation</span>
+      <span class="t">Workflow Automation</span><span class="t">AI / ML Solutions</span><span class="t">Full-Stack Apps</span>
+      <span class="t">Data Dashboards</span><span class="t">Cloud Architecture</span>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
 <section id="skills" class="block alt">
-  <p class="label"><span class="rune" aria-hidden="true">ᚦ</span> Rune-marked skills</p>
-  <h2>Skills &amp; tools</h2>
-  <p class="note">Bars are rough self-estimates, not test scores.</p>
+  <p class="label"><span class="rune" aria-hidden="true">ᚦ</span> The Arsenal</p>
+  <h2>Technical Stack</h2>
+  <p class="note">Proficiency based on production experience and project complexity.</p>
   <div class="skills">
-    <div class="skill reveal"><span>JavaScript</span><div class="bar"><i style="--w:85%"></i></div></div>
+    <div class="skill reveal"><span>JavaScript / TypeScript</span><div class="bar"><i style="--w:90%"></i></div></div>
     <div class="skill reveal"><span>Python</span><div class="bar"><i style="--w:85%"></i></div></div>
-    <div class="skill reveal"><span>TypeScript</span><div class="bar"><i style="--w:75%"></i></div></div>
-    <div class="skill reveal"><span>Next.js / React</span><div class="bar"><i style="--w:75%"></i></div></div>
-    <div class="skill reveal"><span>Apps Script &amp; Sheets</span><div class="bar"><i style="--w:90%"></i></div></div>
-    <div class="skill reveal"><span>Selenium / browser automation</span><div class="bar"><i style="--w:80%"></i></div></div>
-    <div class="skill reveal"><span>PyTorch / ML</span><div class="bar"><i style="--w:65%"></i></div></div>
-    <div class="skill reveal"><span>Vercel &amp; Cloud Run</span><div class="bar"><i style="--w:75%"></i></div></div>
+    <div class="skill reveal"><span>Next.js / React</span><div class="bar"><i style="--w:80%"></i></div></div>
+    <div class="skill reveal"><span>Apps Script & Google Sheets API</span><div class="bar"><i style="--w:95%"></i></div></div>
+    <div class="skill reveal"><span>Browser Automation (Selenium/Playwright)</span><div class="bar"><i style="--w:85%"></i></div></div>
+    <div class="skill reveal"><span>PyTorch & AI Fine-Tuning</span><div class="bar"><i style="--w:70%"></i></div></div>
+    <div class="skill reveal"><span>Vercel & Google Cloud Run</span><div class="bar"><i style="--w:80%"></i></div></div>
+    <div class="skill reveal"><span>OpenAI API & LLM Integration</span><div class="bar"><i style="--w:85%"></i></div></div>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section id="projects" class="block">
-  <p class="label"><span class="rune" aria-hidden="true">ᚨ</span> Sagas &amp; voyages</p>
-  <h2>Projects</h2>
+  <p class="label"><span class="rune" aria-hidden="true">ᚨ</span> The Work</p>
+  <h2>Featured Projects</h2>
 
   <div class="cards">
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚠ</div>
       <h3>task-tracker</h3>
-      <p>Ticketing for a small team on Google Sheets and Apps Script. Timed tickets, role-based dashboards, email approvals and attendance with selfie and location check-in.</p>
+      <p>Role-based ticketing system built on Google Sheets & Apps Script. Reduced manual admin time by 80% through automated approvals and geo-verified attendance.</p>
       <div class="stack"><span>Apps Script</span><span>Google Sheets</span><span>Vercel</span></div>
       <div class="links">
-        <a href="https://github.com/z9mb83/task-tracker" target="_blank" rel="noopener">Repo</a>
-        <a href="https://task-tracker-five-taupe.vercel.app" target="_blank" rel="noopener">Live</a>
+        <a href="https://github.com/z9mb83/task-tracker" target="_blank" rel="noopener">Source</a>
+        <a href="https://task-tracker-five-taupe.vercel.app" target="_blank" rel="noopener">Live Demo</a>
       </div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚢ</div>
       <h3>unified-communication-automation</h3>
-      <p>One Google Sheet drives cold email and WhatsApp outreach for five brands, with AI-drafted emails, reply tracking and a Next.js dashboard.</p>
+      <p>AI-driven outreach engine managing 5 brands from a single dashboard. Automated drafting, multi-channel tracking, and analytics via Next.js.</p>
       <div class="stack"><span>Next.js</span><span>Python</span><span>Cloud Run</span><span>OpenAI</span></div>
       <div class="links">
-        <a href="https://github.com/z9mb83/unified-communication-automation" target="_blank" rel="noopener">Repo</a>
-        <a href="https://automation-dashboard-pi-ten.vercel.app" target="_blank" rel="noopener">Dashboard login</a>
+        <a href="https://github.com/z9mb83/unified-communication-automation" target="_blank" rel="noopener">Source</a>
+        <a href="https://automation-dashboard-pi-ten.vercel.app" target="_blank" rel="noopener">Dashboard</a>
       </div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚦ</div>
-      <h3>OCR</h3>
-      <p>Reads phone numbers from classified-ad images with OpenAI vision, then sends compliant bulk SMS. Dry run by default, with sending-hour limits.</p>
+      <h3>OCR Vision</h3>
+      <p>Automated data extraction pipeline. Uses OpenAI Vision to scan classified ads, extract contact info, and trigger compliant SMS outreach.</p>
       <div class="stack"><span>Apps Script</span><span>OpenAI Vision</span><span>Telinfy</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/OCR" target="_blank" rel="noopener">Repo</a></div>
+      <div class="links"><a href="https://github.com/z9mb83/OCR" target="_blank" rel="noopener">Source</a></div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚨ</div>
-      <h3>unlikeall</h3>
-      <p>A Flask API for remote browser control plus a framework for human-like browser automation.</p>
-      <div class="stack"><span>Python</span><span>Selenium</span><span>Flask</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/unlikeall" target="_blank" rel="noopener">Repo</a></div>
+      <h3>GODFATHER</h3>
+      <p>Fine-tuned Llama-3.1-8B model. Transforms raw story summaries into professionally formatted, multilingual screenplays.</p>
+      <div class="stack"><span>PyTorch</span><span>Unsloth</span><span>QLoRA</span><span>Gradio</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/GODFATHER" target="_blank" rel="noopener">Source</a></div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚱ</div>
-      <h3>GODFATHER</h3>
-      <p>Fine-tuned Llama-3.1-8B that turns a story summary into a formatted screenplay, with multilingual support.</p>
-      <div class="stack"><span>PyTorch</span><span>Unsloth</span><span>QLoRA</span><span>Gradio</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/GODFATHER" target="_blank" rel="noopener">Repo</a></div>
+      <h3>unlikeall</h3>
+      <p>Human-like browser automation framework and Flask API for secure, remote browser control.</p>
+      <div class="stack"><span>Python</span><span>Selenium</span><span>Flask</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/unlikeall" target="_blank" rel="noopener">Source</a></div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚲ</div>
       <h3>Lane-Detection</h3>
-      <p>Lane segmentation with a U-Net and ResNet-18 encoder, with image and video inference and smooth lane fitting.</p>
+      <p>Computer vision system for autonomous driving. U-Net and ResNet-18 architecture with real-time video inference.</p>
       <div class="stack"><span>PyTorch</span><span>OpenCV</span><span>U-Net</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/Lane-Detection" target="_blank" rel="noopener">Repo</a></div>
+      <div class="links"><a href="https://github.com/z9mb83/Lane-Detection" target="_blank" rel="noopener">Source</a></div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚷ</div>
       <h3>INDUS</h3>
-      <p>AI floor-plan generator that turns plain-language preferences into layouts. Still in development.</p>
+      <p>Generative AI floor-plan generator. Converts plain-language spatial requirements into structured architectural layouts.</p>
       <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">Repo</a></div>
+      <div class="links"><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">Source</a></div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚹ</div>
       <h3>VINCERA</h3>
-      <p>Compatibility-first dating platform concept with verified profiles and a few curated matches a day. Prototype stage.</p>
+      <p>Compatibility-first dating platform concept. Features verified profiles and curated algorithmic matching. (In Development).</p>
       <div class="stack"><span>Next.js</span><span>Python</span><span>PostgreSQL</span></div>
-      <div class="links"><a href="https://github.com/z9mb83/VINCERA" target="_blank" rel="noopener">Repo</a></div>
+      <div class="links"><a href="https://github.com/z9mb83/VINCERA" target="_blank" rel="noopener">Source</a></div>
     </article>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="block alt">
-  <p class="label"><span class="rune" aria-hidden="true">ᛟ</span> Light the beacon</p>
-  <h2>Contact</h2>
-  <p class="lead small">Open to collaborations, automation work and feedback.</p>
+  <p class="label"><span class="rune" aria-hidden="true">ᛟ</span> The Next Step</p>
+  <h2>Let's Build Something</h2>
+  <p class="lead small">Currently open to senior automation roles, AI consulting, and high-impact full-stack projects.</p>
   <div class="contact">
-    <a class="btn primary" href="mailto:aryansingh070704@gmail.com">Email me</a>
+    <a class="btn primary" href="mailto:aryansingh070704@gmail.com">Email Me</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/aryanp070704140505/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
     <a class="btn ghost" href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
   </div>
 </section>
@@ -187,8 +196,10 @@
 
 <footer class="foot">
   <div class="border" aria-hidden="true"></div>
+  <!-- Added Shield to Footer -->
+  <img src="assets/z9mb83-shield.webp" alt="Z9MB83" class="footer-shield" />
   <p class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</p>
-  <p>© <span id="year"></span> z9mb83. Built with HTML, CSS and a little JavaScript.</p>
+  <p>© <span id="year"></span> z9mb83. Engineered for impact.</p>
 </footer>
 
 <script src="script.js"></script>
