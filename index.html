@@ -27,7 +27,8 @@
 <main>
 <!-- HOME -->
 <section id="home" class="hero">
-  <canvas id="sky" aria-hidden="true"></canvas>
+  <!-- The new animated dragon canvas -->
+  <canvas id="dragon-canvas" aria-hidden="true"></canvas>
 
   <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 220V150l120-60 90 50 150-110 130 100 110-70 160 120 120-80 140 90 130-60 140 70 140-50V220Z" fill="#0a111b"/>
@@ -49,60 +50,6 @@
         <a href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
         <a href="mailto:aryansingh070704@gmail.com">Email</a>
       </div>
-    </div>
-
-    <div class="dragon-wrap" aria-hidden="true">
-      <svg class="dragon" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="scale" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#2a7fa0"/>
-            <stop offset=".55" stop-color="#173a55"/>
-            <stop offset="1" stop-color="#0d1f33"/>
-          </linearGradient>
-          <linearGradient id="membrane" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ff7a2f" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#7a1d12" stop-opacity=".9"/>
-          </linearGradient>
-          <linearGradient id="fireGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#fff2c2"/>
-            <stop offset=".35" stop-color="#ffa45c"/>
-            <stop offset="1" stop-color="#ff4d1f" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-
-        <g class="dragon-body">
-          <!-- far wing -->
-          <g class="wing wing-back">
-            <path d="M285 190 C262 120 215 70 150 38 C168 78 160 104 138 124 C172 118 192 134 198 160 C212 146 232 150 242 174 C256 164 272 174 280 196 Z" fill="#0f2338" stroke="#2a7fa0" stroke-width="2"/>
-          </g>
-
-          <!-- tail, body and neck -->
-          <path d="M40 352 C100 322 170 318 230 282 C285 250 300 214 345 188 C372 172 396 146 418 128 L470 132 L452 148 L434 156 C414 182 398 214 366 240 C324 276 270 306 214 326 C158 346 96 372 40 352 Z"
-                fill="url(#scale)" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- tail blade -->
-          <path d="M52 346 L8 318 L24 352 L2 380 Z" fill="#173a55" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- belly plates -->
-          <path d="M120 342 C170 332 230 312 280 280 M150 348 C200 336 255 316 300 286 M200 340 C240 326 290 304 330 270" fill="none" stroke="#7fd4e8" stroke-opacity=".35" stroke-width="2"/>
-          <!-- back spines -->
-          <path d="M90 328 l8-24 10 20 M130 316 l10-26 10 22 M178 300 l12-26 10 24 M226 278 l14-26 10 24 M274 248 l14-26 10 24 M322 214 l14-24 10 22 M364 186 l14-24 8 22" fill="none" stroke="#ff7a2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- head -->
-          <path d="M404 122 L470 112 L520 128 L474 142 L434 150 Z" fill="url(#scale)" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M412 118 L388 74 L438 108 Z M436 112 L424 70 L458 108 Z" fill="#ff7a2f" stroke="#ffa45c" stroke-width="1.5" stroke-linejoin="round"/>
-          <circle class="eye" cx="450" cy="126" r="5" fill="#ffd27a"/>
-          <path d="M452 126 l8 0" stroke="#0d1f33" stroke-width="2" stroke-linecap="round"/>
-          <path d="M480 138 l10 10 l8-12" fill="none" stroke="#e9e1cf" stroke-width="2" stroke-linejoin="round"/>
-
-          <!-- fire breath -->
-          <path class="fire" d="M518 130 C540 108 548 118 560 104 C552 126 556 134 540 140 C552 150 546 160 530 150 Z" fill="url(#fireGrad)"/>
-
-          <!-- near wing -->
-          <g class="wing wing-front">
-            <path d="M300 208 C276 130 228 66 150 22 C170 72 160 104 134 126 C172 120 196 138 202 168 C218 152 242 158 254 186 C270 174 288 186 296 212 Z" fill="url(#membrane)" stroke="#ffa45c" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M300 208 C250 150 200 96 150 22 M286 200 C246 164 206 134 172 100 M278 206 C250 188 224 176 202 168" fill="none" stroke="#2a0d08" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>
-      </svg>
-      <p class="caption">Rune of the maker</p>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">▾</div>
