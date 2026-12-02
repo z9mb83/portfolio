@@ -223,6 +223,25 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
 .skill-category:hover { border-left-color: var(--ember); }
 .skill-category h4 { color: #fff; font-size: 18px; margin-bottom: 12px; font-family: var(--font-subheading); letter-spacing: 1px; }
 .skill-category p { color: var(--muted); font-size: 16px; }
+.skill-health {
+  height: 14px;
+  margin: 0 0 12px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+}
+.skill-health-fill {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), var(--bg) calc(12.5% - 2px) 12.5%),
+    linear-gradient(180deg, #f2916d, #b64729);
+}
+@media (forced-colors: active) {
+  .skill-health-fill { background: Highlight; forced-color-adjust: none; }
+}
 
 /* PROJECTS */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
