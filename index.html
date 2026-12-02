@@ -27,8 +27,14 @@
 <main>
 <!-- HOME -->
 <section id="home" class="hero">
-  <!-- The new animated dragon canvas -->
-  <canvas id="dragon-canvas" aria-hidden="true"></canvas>
+  
+  <!-- NEW: 3D Video Background -->
+  <div class="hero-media" id="heroMedia" aria-hidden="true">
+    <video autoplay loop muted playsinline poster="assets/dragon-poster.jpg">
+      <source src="assets/dragon-video.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
 
   <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 220V150l120-60 90 50 150-110 130 100 110-70 160 120 120-80 140 90 130-60 140 70 140-50V220Z" fill="#0a111b"/>
