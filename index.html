@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>z9mb83 | Automation & AI Engineer</title>
 <meta name="description" content="Developer portfolio: automation, AI and clean dashboards." />
-<link rel="icon" type="image/png" href="assets/favicon.png" />
+<!-- Update the favicon path if your image is .png or .jpg -->
+<link rel="icon" type="image/png" href="assets/z9mb83-shield.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Upgraded Fonts for maximum impact -->
+<!-- Fonts: Cinzel Decorative for massive headers, Cinzel for subheaders, Inter for body -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <header class="nav">
-  <!-- Updated Nav Logo to use the Shield -->
+  <!-- Nav Logo using the Shield -->
   <a class="logo" href="#home">
-    <img src="assets/z9mb83-shield.webp" alt="z9mb83 shield" class="logo-img" />
+    <img src="assets/z9mb83-shield.png" alt="z9mb83 shield" class="logo-img" />
     <span>z9mb83</span>
   </a>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
@@ -34,6 +35,7 @@
 <!-- HOME -->
 <section id="home" class="hero">
   
+  <!-- 3D Video Background -->
   <div class="hero-media" id="heroMedia" aria-hidden="true">
     <video autoplay loop muted playsinline poster="assets/dragon-poster.jpg">
       <source src="assets/dragon-video.mp4" type="video/mp4">
@@ -41,9 +43,10 @@
     <div class="video-overlay"></div>
   </div>
 
-  <!-- NEW: The Shield Watermark Hider -->
+  <!-- Static Shield Watermark to hide Gemini logo -->
   <a href="#home" class="shield-watermark" aria-label="Scroll to top">
-    <img src="assets/z9mb83-shield.webp" alt="Z9MB83 Logo" />
+    <!-- alt="" is left empty so if the image fails to load, no text shows up -->
+    <img src="assets/z9mb83-shield.png" alt="" /> 
   </a>
 
   <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -196,8 +199,7 @@
 
 <footer class="foot">
   <div class="border" aria-hidden="true"></div>
-  <!-- Added Shield to Footer -->
-  <img src="assets/z9mb83-shield.webp" alt="Z9MB83" class="footer-shield" />
+  <img src="assets/z9mb83-shield.png" alt="Z9MB83 Logo" class="footer-shield" />
   <p class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</p>
   <p>© <span id="year"></span> z9mb83. Engineered for impact.</p>
 </footer>
