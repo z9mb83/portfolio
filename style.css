@@ -29,19 +29,34 @@ h1,h2,h3,.logo,.btn{font-family:'Uncial Antiqua',Georgia,serif;font-weight:400}
     radial-gradient(circle at 82% 18%,rgba(127,212,232,.22),transparent 28%),
     radial-gradient(ellipse at 70% 60%,rgba(255,122,47,.14),transparent 55%),
     linear-gradient(180deg,#050912 0%,#0b1626 60%,#122338 100%)}
-#sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* New Canvas Styles */
+#dragon-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .peaks{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(110px,18vw,220px);z-index:1;pointer-events:none}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center}
+
+.hero-inner{position:relative;z-index:2;width:100%;max-width:850px;margin:0 auto;display:block;}
+/* Added a subtle text shadow to the hero text to ensure it pops over the moving dragon */
+.hero-text{
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
 .kicker{color:var(--ember-hi);font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .kicker .rune{font-size:22px;color:var(--ice)}
-h1{font-size:clamp(40px,7vw,86px);line-height:1.04;margin-bottom:22px;text-shadow:3px 3px 0 rgba(0,0,0,.55);letter-spacing:1px}
+h1{font-size:clamp(40px,7vw,86px);line-height:1.04;margin-bottom:22px;text-shadow:4px 4px 0 rgba(0,0,0,.75);letter-spacing:1px}
 .flame{background:linear-gradient(180deg,#fff2c2 0%,var(--ember-hi) 35%,var(--fire) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 14px rgba(255,122,47,.45))}
-.lead{max-width:560px;color:#c8c8c0;font-size:21px}
+.lead{max-width:560px;color:#e0e0d5;font-size:21px;margin-bottom: 24px;}
 .lead.small{margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 24px}
 .btn{display:inline-block;padding:13px 26px;border-radius:3px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;
-  transition:transform .15s,box-shadow .2s,background .2s,color .2s}
+  transition:transform .15s,box-shadow .2s,background .2s,color .2s;text-shadow:none;}
 .btn.primary{background:linear-gradient(180deg,var(--ember-hi),var(--fire));color:#1a0a04;border:1px solid var(--ember-hi);box-shadow:0 8px 22px -8px var(--fire)}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px var(--ember)}
 .btn.ghost{border:1px solid var(--ice);color:var(--ice)}
@@ -50,20 +65,6 @@ h1{font-size:clamp(40px,7vw,86px);line-height:1.04;margin-bottom:22px;text-shado
 .social a{color:var(--muted);border-bottom:2px solid transparent;transition:.2s}
 .social a:hover{color:var(--text);border-color:var(--ember)}
 
-/* DRAGON */
-.dragon-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-.dragon{width:100%;max-width:640px;overflow:visible;filter:drop-shadow(0 0 26px rgba(127,212,232,.28));animation:glide 5s ease-in-out infinite}
-.wing{transform-box:view-box}
-.wing-front{transform-origin:298px 208px;animation:flap 2.6s ease-in-out infinite}
-.wing-back{transform-origin:283px 192px;animation:flap 2.6s ease-in-out infinite;animation-delay:-.15s}
-.fire{transform-origin:518px 134px;animation:breath 1.1s ease-in-out infinite alternate}
-.eye{animation:blink 5s infinite}
-.caption{color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-size:13px}
-@keyframes glide{50%{transform:translateY(-14px) rotate(-1deg)}}
-@keyframes flap{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
-@keyframes breath{from{transform:scale(.85,.9);opacity:.8}to{transform:scale(1.15,1.05);opacity:1}}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-.eye{transform-box:fill-box;transform-origin:center}
 .scroll-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--ice);font-size:26px;animation:bob 1.6s ease-in-out infinite;z-index:3}
 @keyframes bob{50%{transform:translate(-50%,8px)}}
 
@@ -121,11 +122,6 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:100px;height:3px;ba
 .reveal.in{opacity:1;transform:none}
 
 /* MOBILE */
-@media (max-width:860px){
-  .hero-inner{grid-template-columns:1fr}
-  .dragon-wrap{order:-1}
-  .dragon{max-width:420px}
-}
 @media (max-width:780px){
   .burger{display:block}
   .nav nav{position:absolute;top:100%;left:0;right:0;background:#070b12;flex-direction:column;gap:0;
@@ -135,4 +131,8 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:100px;height:3px;ba
   .about-grid{grid-template-columns:1fr}
   .scroll-hint{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.skill .bar i{width:var(--w)}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .skill .bar i{width:var(--w)}
+}
