@@ -10,7 +10,7 @@ if (burger && menu) {
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 }
 
-// Reveal on scroll
+// Reveal on scroll (triggers cards and the new skill bars)
 const items = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { 
