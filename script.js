@@ -10,7 +10,7 @@ if (burger && menu) {
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 }
 
-// Reveal on scroll (also fills skill bars)
+// Reveal on scroll
 const items = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { 
@@ -34,11 +34,9 @@ if (yearEl) {
 document.addEventListener('DOMContentLoaded', () => {
   const video = document.querySelector('.hero-media video');
   if (video) {
-    // Ensure video plays smoothly
     const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(error => {
-        // Auto-play prevented by browser
         console.log("Video autoplay prevented by browser.", error);
       });
     }
