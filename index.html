@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>z9mb83 | Developer Portfolio</title>
+<meta name="description" content="Developer portfolio: automation, AI and clean dashboards." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#home"><span class="dot r"></span><span class="dot b"></span><span class="dot y"></span><span class="dot p"></span><span class="dot g"></span> z9mb83</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="hero">
+  <div class="stripes" aria-hidden="true">
+    <i class="s r"></i><i class="s b"></i><i class="s y"></i><i class="s p"></i><i class="s g"></i>
+  </div>
+  <div class="hero-inner">
+    <p class="kicker">// It's coding time</p>
+    <h1>BUILD.<br/>AUTOMATE.<br/><span class="grad">SHIP.</span></h1>
+    <p class="lead">Full-stack developer working in JavaScript, TypeScript and Python. I turn repetitive work into automated systems, and ideas into clean dashboards.</p>
+    <div class="cta">
+      <a class="btn r" href="#projects">See my projects</a>
+      <a class="btn b" href="#contact">Team up</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aryanp070704140505/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:aryansingh070704@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="block">
+  <p class="label">The squad leader</p>
+  <h2>About me</h2>
+  <div class="about-grid">
+    <p class="reveal">I'm a developer who likes small, polished tools that save people time. My focus is <b>workflow automation</b>, <b>AI/ML</b> and <b>dashboards</b>, built mostly on Google Sheets, Apps Script, Python and Next.js, and deployed on Vercel and Cloud Run.</p>
+    <div class="tags reveal">
+      <span class="t r">Automation</span><span class="t b">AI / ML</span><span class="t y">Web apps</span>
+      <span class="t p">Dashboards</span><span class="t g">Browser automation</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="block alt">
+  <p class="label">Power levels</p>
+  <h2>Skills &amp; tools</h2>
+  <p class="note">Bars are rough self-estimates, not test scores.</p>
+  <div class="skills">
+    <div class="skill reveal" data-c="r"><span>JavaScript</span><div class="bar"><i style="--w:85%"></i></div></div>
+    <div class="skill reveal" data-c="b"><span>Python</span><div class="bar"><i style="--w:85%"></i></div></div>
+    <div class="skill reveal" data-c="y"><span>TypeScript</span><div class="bar"><i style="--w:75%"></i></div></div>
+    <div class="skill reveal" data-c="p"><span>Next.js / React</span><div class="bar"><i style="--w:75%"></i></div></div>
+    <div class="skill reveal" data-c="g"><span>Apps Script &amp; Sheets</span><div class="bar"><i style="--w:90%"></i></div></div>
+    <div class="skill reveal" data-c="r"><span>Selenium / browser automation</span><div class="bar"><i style="--w:80%"></i></div></div>
+    <div class="skill reveal" data-c="b"><span>PyTorch / ML</span><div class="bar"><i style="--w:65%"></i></div></div>
+    <div class="skill reveal" data-c="y"><span>Vercel &amp; Cloud Run</span><div class="bar"><i style="--w:75%"></i></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="block">
+  <p class="label">Mission log</p>
+  <h2>Projects</h2>
+
+  <div class="cards">
+    <article class="card reveal" data-c="r">
+      <div class="icon">🎫</div>
+      <h3>task-tracker</h3>
+      <p>Ticketing for a small team on Google Sheets and Apps Script. Timed tickets, role-based dashboards, email approvals and attendance with selfie and location check-in.</p>
+      <div class="stack"><span>Apps Script</span><span>Google Sheets</span><span>Vercel</span></div>
+      <div class="links">
+        <a href="https://github.com/z9mb83/task-tracker" target="_blank" rel="noopener">Repo</a>
+        <a href="https://task-tracker-five-taupe.vercel.app" target="_blank" rel="noopener">Live</a>
+      </div>
+    </article>
+
+    <article class="card reveal" data-c="b">
+      <div class="icon">📨</div>
+      <h3>unified-communication-automation</h3>
+      <p>One Google Sheet drives cold email and WhatsApp outreach for five brands, with AI-drafted emails, reply tracking and a Next.js dashboard.</p>
+      <div class="stack"><span>Next.js</span><span>Python</span><span>Cloud Run</span><span>OpenAI</span></div>
+      <div class="links">
+        <a href="https://github.com/z9mb83/unified-communication-automation" target="_blank" rel="noopener">Repo</a>
+        <a href="https://automation-dashboard-pi-ten.vercel.app" target="_blank" rel="noopener">Dashboard login</a>
+      </div>
+    </article>
+
+    <article class="card reveal" data-c="y">
+      <div class="icon">🔍</div>
+      <h3>OCR</h3>
+      <p>Reads phone numbers from classified-ad images with OpenAI vision, then sends compliant bulk SMS. Dry run by default, with sending-hour limits.</p>
+      <div class="stack"><span>Apps Script</span><span>OpenAI Vision</span><span>Telinfy</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/OCR" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+
+    <article class="card reveal" data-c="p">
+      <div class="icon">🤖</div>
+      <h3>unlikeall</h3>
+      <p>A Flask API for remote browser control plus a framework for human-like browser automation.</p>
+      <div class="stack"><span>Python</span><span>Selenium</span><span>Flask</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/unlikeall" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+
+    <article class="card reveal" data-c="g">
+      <div class="icon">🎬</div>
+      <h3>GODFATHER</h3>
+      <p>Fine-tuned Llama-3.1-8B that turns a story summary into a formatted screenplay, with multilingual support.</p>
+      <div class="stack"><span>PyTorch</span><span>Unsloth</span><span>QLoRA</span><span>Gradio</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/GODFATHER" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+
+    <article class="card reveal" data-c="r">
+      <div class="icon">🚗</div>
+      <h3>Lane-Detection</h3>
+      <p>Lane segmentation with a U-Net and ResNet-18 encoder, with image and video inference and smooth lane fitting.</p>
+      <div class="stack"><span>PyTorch</span><span>OpenCV</span><span>U-Net</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/Lane-Detection" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+
+    <article class="card reveal" data-c="b">
+      <div class="icon">🏗</div>
+      <h3>INDUS</h3>
+      <p>AI floor-plan generator that turns plain-language preferences into layouts. Still in development.</p>
+      <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+
+    <article class="card reveal" data-c="y">
+      <div class="icon">💘</div>
+      <h3>VINCERA</h3>
+      <p>Compatibility-first dating platform concept with verified profiles and a few curated matches a day. Prototype stage.</p>
+      <div class="stack"><span>Next.js</span><span>Python</span><span>PostgreSQL</span></div>
+      <div class="links"><a href="https://github.com/z9mb83/VINCERA" target="_blank" rel="noopener">Repo</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="block alt">
+  <p class="label">Call the team</p>
+  <h2>Contact</h2>
+  <p class="lead small">Open to collaborations, automation work and feedback.</p>
+  <div class="contact">
+    <a class="btn r" href="mailto:aryansingh070704@gmail.com">Email me</a>
+    <a class="btn b" href="https://www.linkedin.com/in/aryanp070704140505/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn p" href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn g" href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="stripe-line"><i class="r"></i><i class="b"></i><i class="y"></i><i class="p"></i><i class="g"></i></div>
+  <p>© <span id="year"></span> z9mb83. Built with HTML, CSS and a little JavaScript.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
