@@ -71,7 +71,7 @@ h3{font-family:var(--font-subheading);font-weight:600;}
 
 /* STATIC SHIELD WATERMARK */
 .shield-watermark {
-  position: absolute; bottom: 95px; right: 0; width: 84px; height: 84px;
+  position: absolute; bottom: 25px; right: 25px; width: 75px; height: 75px;
   z-index: 20; border-radius: 50%; border: 2px solid var(--ice-deep);
   box-shadow: 0 0 15px rgba(0, 210, 255, 0.3); overflow: hidden;
   transition: all 0.3s ease; display: block; background: var(--bg);
@@ -142,25 +142,6 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
 .t{ padding:8px 18px;border:1px solid var(--line);border-left:3px solid var(--ember); border-radius:4px;font-weight:600;color:var(--text);font-size:15px;background:var(--panel); font-family:var(--font-body); }
 
 /* EXPERIENCE CARDS */
-#experience .cards {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-}
-#experience .card .company {
-  flex-grow: 0;
-  margin-bottom: 16px;
-}
-#experience .card-list {
-  margin-top: 0;
-}
-@media (max-width: 780px) {
-  #experience .cards { grid-template-columns: 1fr; }
-}
-#experience .card-list a {
-  color: var(--ice);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
 .company {
   color: var(--ice);
   font-size: 16px;
@@ -206,41 +187,69 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
 .education-block p { color: var(--muted); font-size: 18px; margin-bottom: 4px; }
 .education-block strong { color: var(--ice); }
 
-/* SKILLS */
-#skills .skills-grid {
+/* =========================================
+   SKILLS SECTION FIX (.skill-health)
+   ========================================= */
+.skills-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
 }
-#skills .skill-category h4 {
-  color: #fff;
-  font: 600 18px var(--font-subheading);
-  letter-spacing: 1px;
-  margin: 0 0 8px;
+.skill-category {
+  background: var(--panel);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  border-left: 4px solid var(--ice-deep);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
 }
-#skills .skill-category p {
-  color: var(--muted);
-  font-size: 16px;
-  margin: 0;
+.skill-category:hover { 
+  border-left-color: var(--ember); 
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
 }
-#skills .skill-health {
-  height: 26px;
-  margin: 0 0 8px;
-  padding: 3px;
-  border: 2px solid #824345;
-  border-radius: 5px;
-  background: #230d12;
+.skill-category h4 { 
+  color: #fff; 
+  font-size: 18px; 
+  margin-bottom: 8px; 
+  font-family: var(--font-subheading); 
+  letter-spacing: 1px; 
 }
-#skills .skill-health-fill {
+
+/* The fixed health bar classes you added */
+.skill-health {
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  position: relative;
+}
+.skill-health-fill {
   display: block;
   height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ice), var(--ember));
   border-radius: 2px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), #230d12 calc(10% - 3px) 10%),
-    linear-gradient(180deg, #ff8881, #d33148 45%, #a41c35);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-@media (forced-colors: active) {
-  #skills .skill-health-fill { background: Highlight; forced-color-adjust: none; }
+/* Trigger the animation when the card scrolls into view */
+.skill-category.in .skill-health-fill {
+  transform: scaleX(1);
 }
+
+.skill-category p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+/* ========================================= */
 
 /* PROJECTS */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
@@ -288,7 +297,7 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
   .scroll-hint{display:none}
   .video-overlay { background: linear-gradient(180deg, rgba(4,6,10,0.85) 0%, rgba(4,6,10,0.95) 100%); } 
   h1 { font-size: 46px; }
-  .shield-watermark { width: 65px; height: 65px; }
+  .shield-watermark { width: 65px; height: 65px; bottom: 15px; right: 15px; }
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
