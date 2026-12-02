@@ -7,16 +7,13 @@
 <meta name="description" content="Developer portfolio: automation, AI and clean dashboards." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Rajdhani:wght@400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <header class="nav">
-  <a class="logo" href="#home">
-    <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 5v6c0 5.2 3.6 9.3 9 11 5.4-1.7 9-5.8 9-11V5l-9-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M8.5 10.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    z9mb83
-  </a>
+  <a class="logo" href="#home"><span class="rune" aria-hidden="true">ᛉ</span> z9mb83</a>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
   <nav id="menu">
     <a href="#home">Home</a>
@@ -30,15 +27,21 @@
 <main>
 <!-- HOME -->
 <section id="home" class="hero">
-  <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 220V150l120-60 90 50 150-110 130 100 110-70 160 120 120-80 140 90 130-60 140 70 140-50V220Z" fill="#0a111b"/>
+    <path d="M0 220V185l100-40 110 45 140-70 150 75 130-55 150 70 130-50 170 60 120-40 140 40V220Z" fill="#070c14"/>
+  </svg>
+
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="kicker">// Forged in code</p>
-      <h1>BUILD.<br/>AUTOMATE.<br/><span class="grad">CONQUER.</span></h1>
+      <p class="kicker"><span class="rune" aria-hidden="true">ᚠ</span> Tamer of dragons and code</p>
+      <h1>BUILD.<br/>AUTOMATE.<br/><span class="flame">SOAR.</span></h1>
       <p class="lead">Full-stack developer working in JavaScript, TypeScript and Python. I turn repetitive work into automated systems, and ideas into clean dashboards.</p>
       <div class="cta">
-        <a class="btn primary" href="#projects">View my campaigns</a>
-        <a class="btn ghost" href="#contact">Join forces</a>
+        <a class="btn primary" href="#projects">See the sagas</a>
+        <a class="btn ghost" href="#contact">Light the beacon</a>
       </div>
       <div class="social">
         <a href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
@@ -48,33 +51,68 @@
       </div>
     </div>
 
-    <div class="warrior" aria-label="Warrior emblem">
-      <svg class="swords" viewBox="0 0 400 400" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M60 340 320 80M320 80l22-6-6 22M60 340l-14 14M72 328l-26 14M46 342l-16-16"/>
-          <path d="M340 340 80 80M80 80 58 74l6 22M340 340l14 14M328 328l26 14M354 342l16-16"/>
+    <div class="dragon-wrap" aria-hidden="true">
+      <svg class="dragon" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="scale" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a7fa0"/>
+            <stop offset=".55" stop-color="#173a55"/>
+            <stop offset="1" stop-color="#0d1f33"/>
+          </linearGradient>
+          <linearGradient id="membrane" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7a2f" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#7a1d12" stop-opacity=".9"/>
+          </linearGradient>
+          <linearGradient id="fireGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff2c2"/>
+            <stop offset=".35" stop-color="#ffa45c"/>
+            <stop offset="1" stop-color="#ff4d1f" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <g class="dragon-body">
+          <!-- far wing -->
+          <g class="wing wing-back">
+            <path d="M285 190 C262 120 215 70 150 38 C168 78 160 104 138 124 C172 118 192 134 198 160 C212 146 232 150 242 174 C256 164 272 174 280 196 Z" fill="#0f2338" stroke="#2a7fa0" stroke-width="2"/>
+          </g>
+
+          <!-- tail, body and neck -->
+          <path d="M40 352 C100 322 170 318 230 282 C285 250 300 214 345 188 C372 172 396 146 418 128 L470 132 L452 148 L434 156 C414 182 398 214 366 240 C324 276 270 306 214 326 C158 346 96 372 40 352 Z"
+                fill="url(#scale)" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- tail blade -->
+          <path d="M52 346 L8 318 L24 352 L2 380 Z" fill="#173a55" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- belly plates -->
+          <path d="M120 342 C170 332 230 312 280 280 M150 348 C200 336 255 316 300 286 M200 340 C240 326 290 304 330 270" fill="none" stroke="#7fd4e8" stroke-opacity=".35" stroke-width="2"/>
+          <!-- back spines -->
+          <path d="M90 328 l8-24 10 20 M130 316 l10-26 10 22 M178 300 l12-26 10 24 M226 278 l14-26 10 24 M274 248 l14-26 10 24 M322 214 l14-24 10 22 M364 186 l14-24 8 22" fill="none" stroke="#ff7a2f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- head -->
+          <path d="M404 122 L470 112 L520 128 L474 142 L434 150 Z" fill="url(#scale)" stroke="#7fd4e8" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M412 118 L388 74 L438 108 Z M436 112 L424 70 L458 108 Z" fill="#ff7a2f" stroke="#ffa45c" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle class="eye" cx="450" cy="126" r="5" fill="#ffd27a"/>
+          <path d="M452 126 l8 0" stroke="#0d1f33" stroke-width="2" stroke-linecap="round"/>
+          <path d="M480 138 l10 10 l8-12" fill="none" stroke="#e9e1cf" stroke-width="2" stroke-linejoin="round"/>
+
+          <!-- fire breath -->
+          <path class="fire" d="M518 130 C540 108 548 118 560 104 C552 126 556 134 540 140 C552 150 546 160 530 150 Z" fill="url(#fireGrad)"/>
+
+          <!-- near wing -->
+          <g class="wing wing-front">
+            <path d="M300 208 C276 130 228 66 150 22 C170 72 160 104 134 126 C172 120 196 138 202 168 C218 152 242 158 254 186 C270 174 288 186 296 212 Z" fill="url(#membrane)" stroke="#ffa45c" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M300 208 C250 150 200 96 150 22 M286 200 C246 164 206 134 172 100 M278 206 C250 188 224 176 202 168" fill="none" stroke="#2a0d08" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+          </g>
         </g>
       </svg>
-      <div class="shield-frame">
-        <div class="shield">
-          <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 80 70 32M70 32l9-2-2 9M22 80l-5 5M28 74l-9 3"/>
-              <path d="M78 80 30 32M30 32l-9-2 2 9M78 80l5 5M72 74l9 3"/>
-            </g>
-            <text x="50" y="62" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="20" fill="currentColor" stroke="none">Z9</text>
-          </svg>
-        </div>
-      </div>
-      <p class="rank">Rank: Code Warrior</p>
+      <p class="caption">Rune of the maker</p>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">▾</div>
 </section>
 
+<div class="border" aria-hidden="true"></div>
+
 <!-- ABOUT -->
 <section id="about" class="block">
-  <p class="label">The warrior's creed</p>
+  <p class="label"><span class="rune" aria-hidden="true">ᚢ</span> Saga of the maker</p>
   <h2>About me</h2>
   <div class="about-grid">
     <p class="reveal">I'm a developer who likes small, polished tools that save people time. My focus is <b>workflow automation</b>, <b>AI/ML</b> and <b>dashboards</b>, built mostly on Google Sheets, Apps Script, Python and Next.js, and deployed on Vercel and Cloud Run.</p>
@@ -87,8 +125,8 @@
 
 <!-- SKILLS -->
 <section id="skills" class="block alt">
-  <p class="label">Battle ratings</p>
-  <h2>Skills &amp; weapons</h2>
+  <p class="label"><span class="rune" aria-hidden="true">ᚦ</span> Rune-marked skills</p>
+  <h2>Skills &amp; tools</h2>
   <p class="note">Bars are rough self-estimates, not test scores.</p>
   <div class="skills">
     <div class="skill reveal"><span>JavaScript</span><div class="bar"><i style="--w:85%"></i></div></div>
@@ -104,12 +142,12 @@
 
 <!-- PROJECTS -->
 <section id="projects" class="block">
-  <p class="label">Campaign log</p>
+  <p class="label"><span class="rune" aria-hidden="true">ᚨ</span> Sagas &amp; voyages</p>
   <h2>Projects</h2>
 
   <div class="cards">
     <article class="card reveal">
-      <div class="num">I</div>
+      <div class="num" aria-hidden="true">ᚠ</div>
       <h3>task-tracker</h3>
       <p>Ticketing for a small team on Google Sheets and Apps Script. Timed tickets, role-based dashboards, email approvals and attendance with selfie and location check-in.</p>
       <div class="stack"><span>Apps Script</span><span>Google Sheets</span><span>Vercel</span></div>
@@ -120,7 +158,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">II</div>
+      <div class="num" aria-hidden="true">ᚢ</div>
       <h3>unified-communication-automation</h3>
       <p>One Google Sheet drives cold email and WhatsApp outreach for five brands, with AI-drafted emails, reply tracking and a Next.js dashboard.</p>
       <div class="stack"><span>Next.js</span><span>Python</span><span>Cloud Run</span><span>OpenAI</span></div>
@@ -131,7 +169,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">III</div>
+      <div class="num" aria-hidden="true">ᚦ</div>
       <h3>OCR</h3>
       <p>Reads phone numbers from classified-ad images with OpenAI vision, then sends compliant bulk SMS. Dry run by default, with sending-hour limits.</p>
       <div class="stack"><span>Apps Script</span><span>OpenAI Vision</span><span>Telinfy</span></div>
@@ -139,7 +177,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">IV</div>
+      <div class="num" aria-hidden="true">ᚨ</div>
       <h3>unlikeall</h3>
       <p>A Flask API for remote browser control plus a framework for human-like browser automation.</p>
       <div class="stack"><span>Python</span><span>Selenium</span><span>Flask</span></div>
@@ -147,7 +185,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">V</div>
+      <div class="num" aria-hidden="true">ᚱ</div>
       <h3>GODFATHER</h3>
       <p>Fine-tuned Llama-3.1-8B that turns a story summary into a formatted screenplay, with multilingual support.</p>
       <div class="stack"><span>PyTorch</span><span>Unsloth</span><span>QLoRA</span><span>Gradio</span></div>
@@ -155,7 +193,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">VI</div>
+      <div class="num" aria-hidden="true">ᚲ</div>
       <h3>Lane-Detection</h3>
       <p>Lane segmentation with a U-Net and ResNet-18 encoder, with image and video inference and smooth lane fitting.</p>
       <div class="stack"><span>PyTorch</span><span>OpenCV</span><span>U-Net</span></div>
@@ -163,7 +201,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">VII</div>
+      <div class="num" aria-hidden="true">ᚷ</div>
       <h3>INDUS</h3>
       <p>AI floor-plan generator that turns plain-language preferences into layouts. Still in development.</p>
       <div class="stack"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span></div>
@@ -171,7 +209,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num">VIII</div>
+      <div class="num" aria-hidden="true">ᚹ</div>
       <h3>VINCERA</h3>
       <p>Compatibility-first dating platform concept with verified profiles and a few curated matches a day. Prototype stage.</p>
       <div class="stack"><span>Next.js</span><span>Python</span><span>PostgreSQL</span></div>
@@ -182,7 +220,7 @@
 
 <!-- CONTACT -->
 <section id="contact" class="block alt">
-  <p class="label">Send a raven</p>
+  <p class="label"><span class="rune" aria-hidden="true">ᛟ</span> Light the beacon</p>
   <h2>Contact</h2>
   <p class="lead small">Open to collaborations, automation work and feedback.</p>
   <div class="contact">
@@ -195,7 +233,8 @@
 </main>
 
 <footer class="foot">
-  <div class="rule"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 5v6c0 5.2 3.6 9.3 9 11 5.4-1.7 9-5.8 9-11V5l-9-3Z" fill="currentColor"/></svg><span></span></div>
+  <div class="border" aria-hidden="true"></div>
+  <p class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</p>
   <p>© <span id="year"></span> z9mb83. Built with HTML, CSS and a little JavaScript.</p>
 </footer>
 
