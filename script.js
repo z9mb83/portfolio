@@ -31,17 +31,13 @@ if (yearEl) {
 // ------------------------------------------------------------
 // Video Background Handling
 // ------------------------------------------------------------
-// Ensure video plays smoothly and handles browser restrictions
 document.addEventListener('DOMContentLoaded', () => {
   const video = document.querySelector('.hero-media video');
   if (video) {
-    // Some browsers require an explicit play() call even with autoplay
     const playPromise = video.play();
-    
     if (playPromise !== undefined) {
       playPromise.catch(error => {
-        // Auto-play was prevented, you can optionally show a play button here
-        console.log("Video autoplay was prevented by the browser.", error);
+        console.log("Video autoplay prevented by browser.", error);
       });
     }
   }
