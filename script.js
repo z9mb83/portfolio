@@ -14,14 +14,6 @@ items.forEach(el => io.observe(el));
 // footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// profile photo fallback: show initials if the GitHub avatar fails to load
-const avatar = document.getElementById('avatar');
-const fallback = document.getElementById('avatar-fallback');
-avatar.addEventListener('error', () => {
-  avatar.hidden = true;
-  fallback.hidden = false;
-});
-
 // drifting embers behind the hero
 (function embers() {
   const canvas = document.getElementById('embers');
