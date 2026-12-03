@@ -50,7 +50,7 @@ h3{font-family:var(--font-subheading);font-weight:600;}
 }
 .logo:hover .logo-img { border-color: var(--ember); box-shadow: 0 0 15px rgba(255, 107, 53, 0.6); transform: rotate(5deg) scale(1.05); }
 
-.nav nav{display:flex;gap:32px;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:14px;font-family:var(--font-body)}
+.nav nav{display:flex;gap:clamp(10px,1.7vw,32px);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:14px;font-family:var(--font-body)}
 .nav nav a{position:relative;padding:4px 0;color:var(--muted);transition:color .2s}
 .nav nav a:hover{color:var(--ice)}
 .nav nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:linear-gradient(90deg,var(--ember),var(--ice));transition:width .3s}
@@ -227,18 +227,23 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
   font-size: 14px;
 }
 
-/* EDUCATION */
+/* The Lore */
+.lore { padding-block: clamp(56px, 8vw, 90px); border-bottom: 1px solid var(--line); }
+.lore-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lore-degree { grid-column: 1 / -1; }
 .education-block {
-  padding: 30px;
+  padding: clamp(18px, 4vw, 30px);
   background: var(--panel);
   border: 1px solid var(--line);
   border-left: 4px solid var(--ice);
   border-radius: 8px;
-  text-align: center;
 }
-.education-block h3 { color: #fff; font-size: 24px; margin-bottom: 12px; }
-.education-block p { color: var(--muted); font-size: 18px; margin-bottom: 4px; }
-.education-block strong { color: var(--ice); }
+.education-block h3 { color: #fff; font-size: clamp(18px, 3vw, 24px); margin-bottom: 8px; }
+.education-block p { color: var(--muted); font-size: 16px; }
+.education-block .lore-score { color: var(--ice); font-size: 20px; font-weight: 700; }
+@media (max-width: 480px) {
+  .lore-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Skills */
 .skills-grid {
@@ -412,22 +417,13 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
 /* Experience */
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "role internships"
-    "education internships";
-  align-items: start;
   gap: 28px;
 }
-.experience-role { grid-area: role; }
 .experience-internships {
-  grid-area: internships;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: inherit;
 }
-.experience-grid .education-block { grid-area: education; }
 #experience .card { justify-content: flex-start; min-width: 0; }
 #experience .card .company { flex-grow: 0; margin-bottom: 16px; color: var(--ice); }
 #experience .card-list { margin: 0; }
@@ -444,16 +440,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-o
 .footer-shield { width: 100px; height: 100px; opacity: 1; }
 .links { flex-wrap: wrap; }
 @media (max-width: 780px) {
-  .experience-grid, .cards, .skills-grid { grid-template-columns: minmax(0,1fr); }
-  .experience-grid {
-    grid-template-rows: auto;
-    grid-template-areas: "role" "internships" "education";
-  }
-  .experience-grid .education-block { margin-top: 12px; }
+  .experience-internships, .cards, .skills-grid { grid-template-columns: minmax(0,1fr); }
   .nav nav:not(.open) { visibility: hidden; }
   .nav nav.open { visibility: visible; }
 }
 @media (min-width: 781px) {
-  .experience-internships .card { padding: 20px 24px; }
+  .experience-role .card-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .experience-internships .card { padding: 20px; }
+  .experience-internships .card h3 { padding-right: 24px; font-size: clamp(16px, 1.75vw, 20px); }
+  .experience-internships .num { inset: 11px 12px auto auto; font-size: 35px; }
   .experience-internships .card-list li:last-child { margin-bottom: 0; }
 }
