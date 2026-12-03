@@ -83,7 +83,7 @@ if (introTrigger && introDialog && introPlayer && typeof introDialog.showModal =
   });
 
   introPlayer.addEventListener('playing', () => {
-    if (introLabel) introLabel.textContent = 'Replay intro';
+    if (introLabel) introLabel.textContent = 'Replay the Prologue';
   });
 
   introPlayer.addEventListener('timeupdate', () => {
