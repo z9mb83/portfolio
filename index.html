@@ -6,13 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aryan’s Forge | Python Development &amp; AI Automation</title>
 <meta name="description" content="Aryan’s Forge brings together Python automation, AI applications, business websites, and outreach systems." />
+<style>
+  html.intro-pending { background: #000; }
+  html.intro-pending body { visibility: hidden; }
+</style>
+<script>
+  if (typeof HTMLDialogElement !== 'undefined' && (!location.hash || location.hash === '#home') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const page = document.documentElement;
+    page.classList.add('intro-pending');
+    setTimeout(() => page.classList.remove('intro-pending'), 5000);
+  }
+</script>
 
 <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=17F7OXLi4ZFqXFkFjgIPfwFyo90crs_Lh&amp;sz=w1000" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=the-lore" />
+<link rel="stylesheet" href="style.css?v=fullscreen-prologue" />
 </head>
 <body>
 
@@ -75,17 +87,6 @@
       <div class="cta">
         <a class="btn primary" href="#projects" aria-label="See the Forge (projects)">See the Forge</a>
         <a class="btn ghost" href="#contact" aria-label="Send a Raven (contact)">Send a Raven</a>
-        <a class="intro-trigger" id="introTrigger" href="assets/portfolio-intro.mp4" data-portrait="assets/portfolio-intro-mobile.mp4">
-          <span class="intro-play-icon" aria-hidden="true"></span>
-          <span id="introTriggerLabel">Play the Prologue</span> <span class="intro-duration">0:11</span>
-        </a>
-      </div>
-
-      <div class="social">
-        <a href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/aryanp070704140505/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
-        <a href="mailto:aryansingh070704@gmail.com">Email</a>
       </div>
     </div>
   </div>
@@ -446,6 +447,7 @@
     <a class="btn primary" href="mailto:aryansingh070704@gmail.com">Email Aryan</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/aryanp070704140505/" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn ghost" href="https://github.com/z9mb83" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://www.instagram.com/aryan.poonia.7.7.4/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </section>
 
@@ -465,14 +467,13 @@
   <p>© <span id="year"></span> Crafted by z9mb83.</p>
 </footer>
 
-<dialog class="intro-dialog" id="introDialog" aria-label="Portfolio prologue">
-  <form class="intro-toolbar" method="dialog">
-    <button class="intro-close" autofocus>Skip prologue</button>
-  </form>
-  <video class="intro-player" id="introPlayer" muted playsinline controls preload="none" aria-label="Norse portfolio prologue"></video>
-  <p class="intro-status" id="introStatus" role="status" hidden>The prologue couldn’t play. Skip to enter the hall.</p>
+<dialog class="intro-dialog" id="introDialog" closedby="none" aria-label="Portfolio prologue">
+  <canvas class="intro-fill" aria-hidden="true"></canvas>
+  <video class="intro-player" id="introPlayer" muted playsinline disablepictureinpicture disableremoteplayback
+    preload="none" data-landscape="assets/portfolio-intro.mp4" data-portrait="assets/portfolio-intro-mobile.mp4"
+    aria-label="Norse portfolio prologue"></video>
 </dialog>
 
-<script src="script.js?v=prologue"></script>
+<script src="script.js?v=fullscreen-prologue"></script>
 </body>
 </html>

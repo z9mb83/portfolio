@@ -28,7 +28,6 @@ const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 // Keep the background video off touch and reduced-motion layouts.
 const heroVideo = document.querySelector('.hero-media video');
-const introTrigger = document.getElementById('introTrigger');
 const introDialog = document.getElementById('introDialog');
 const introPlayer = document.getElementById('introPlayer');
 const desktopMotion = window.matchMedia('(min-width: 781px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -50,41 +49,47 @@ function syncHeroVideo() {
   heroVideo.play().catch(() => {});
 }
 
-if (introTrigger && introDialog && introPlayer && typeof introDialog.showModal === 'function') {
-  const portraitLayout = window.matchMedia('(max-width: 780px), (pointer: coarse)');
-  const introLabel = document.getElementById('introTriggerLabel');
-  const introStatus = document.getElementById('introStatus');
-  let automatic = false;
-  let playback;
-  introTrigger.setAttribute('aria-haspopup', 'dialog');
-  introTrigger.setAttribute('aria-controls', introDialog.id);
+function startIntro() {
+  const portrait = window.matchMedia('(max-width: 780px), (pointer: coarse)').matches;
+  const needsEdgeFill = window.matchMedia(portrait
+    ? '(max-aspect-ratio: 1/2), (min-aspect-ratio: 2/3)'
+    : '(max-aspect-ratio: 8/5), (min-aspect-ratio: 2/1)');
+  const edgeFill = introDialog.querySelector('.intro-fill');
+  const context = edgeFill.getContext('2d');
+  const requestFrame = introPlayer.requestVideoFrameCallback?.bind(introPlayer) ?? window.requestAnimationFrame.bind(window);
+  const cancelFrame = introPlayer.cancelVideoFrameCallback?.bind(introPlayer) ?? window.cancelAnimationFrame.bind(window);
+  let edgeFrame;
+  let bufferingTimeout;
 
-  function openIntro(autoplay = false) {
-    if (introDialog.open) return;
-    const portrait = portraitLayout.matches;
-    automatic = autoplay;
-    introDialog.dataset.format = portrait ? 'portrait' : 'landscape';
-    introStatus.hidden = true;
-    introDialog.showModal();
-    if (heroVideo) syncHeroVideo();
-    introPlayer.muted = true;
-    introPlayer.src = portrait ? introTrigger.dataset.portrait : introTrigger.href;
-    const attempt = introPlayer.play();
-    playback = attempt;
-    attempt.catch(() => {
-      if (autoplay && playback === attempt && introDialog.open) introDialog.close();
-    });
+  edgeFill.width = portrait ? 90 : 160;
+  edgeFill.height = portrait ? 160 : 90;
+  introDialog.dataset.format = portrait ? 'portrait' : 'landscape';
+
+  function paintEdges() {
+    if (introPlayer.readyState >= 2) context.drawImage(introPlayer, 0, 0, edgeFill.width, edgeFill.height);
+    edgeFrame = requestFrame(paintEdges);
   }
 
-  introTrigger.addEventListener('click', event => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openIntro();
-  });
+  function updateFraming() {
+    if (edgeFrame !== undefined) cancelFrame(edgeFrame);
+    const extendEdges = context && needsEdgeFill.matches;
+    introDialog.dataset.framing = extendEdges ? 'extended' : 'cover';
+    edgeFrame = extendEdges ? requestFrame(paintEdges) : undefined;
+  }
 
-  introPlayer.addEventListener('playing', () => {
-    if (introLabel) introLabel.textContent = 'Replay the Prologue';
-  });
+  function closeIntro() {
+    if (introDialog.open) introDialog.close();
+  }
+
+  function watchForStall() {
+    clearTimeout(bufferingTimeout);
+    bufferingTimeout = setTimeout(closeIntro, 12000);
+  }
+
+  introDialog.addEventListener('cancel', event => event.preventDefault());
+  introPlayer.addEventListener('waiting', watchForStall);
+  introPlayer.addEventListener('playing', () => clearTimeout(bufferingTimeout));
+  introPlayer.addEventListener('error', closeIntro);
 
   introPlayer.addEventListener('timeupdate', () => {
     // Buffer the desktop background after the intro reaches its dragon shot.
@@ -93,30 +98,34 @@ if (introTrigger && introDialog && introPlayer && typeof introDialog.showModal =
     heroVideo.src = heroVideo.dataset.src;
   });
 
-  introPlayer.addEventListener('error', () => {
-    if (!introDialog.open) return;
-    if (automatic) introDialog.close();
-    else introStatus.hidden = false;
-  });
-
   introPlayer.addEventListener('ended', () => {
     // Continue the desktop background at the last frame shown in the intro.
     if (heroVideo?.readyState >= 1 && desktopMotion.matches) heroVideo.currentTime = 6.6;
-    introDialog.close();
+    closeIntro();
   });
 
   introDialog.addEventListener('close', () => {
-    if (introDialog.open) return;
-    playback = null;
+    clearTimeout(bufferingTimeout);
+    needsEdgeFill.removeEventListener('change', updateFraming);
+    if (edgeFrame !== undefined) cancelFrame(edgeFrame);
     introPlayer.pause();
     introPlayer.removeAttribute('src');
     introPlayer.load();
     if (heroVideo) syncHeroVideo();
-    introTrigger.focus({ preventScroll: true });
-  });
+  }, { once: true });
 
-  if ((!location.hash || location.hash === '#home') && !reducedMotion.matches) openIntro(true);
+  introDialog.showModal();
+  needsEdgeFill.addEventListener('change', updateFraming);
+  updateFraming();
+  introPlayer.muted = true;
+  introPlayer.src = portrait ? introPlayer.dataset.portrait : introPlayer.dataset.landscape;
+  watchForStall();
+  introPlayer.play().catch(closeIntro);
 }
+
+const page = document.documentElement;
+if (page.classList.contains('intro-pending') && !reducedMotion.matches && introDialog && introPlayer) startIntro();
+page.classList.remove('intro-pending');
 
 if (heroVideo) {
   syncHeroVideo();
