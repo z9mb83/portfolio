@@ -37,9 +37,7 @@
 <section id="home" class="hero">
 
   <div class="hero-media" id="heroMedia" aria-hidden="true">
-    <video autoplay loop muted playsinline poster="assets/dragon-poster.png">
-      <source src="assets/dragon-video.mp4" type="video/mp4">
-    </video>
+    <video loop muted playsinline preload="none" poster="assets/dragon-hero-poster.webp" data-src="assets/dragon-hero.mp4"></video>
     <div class="video-overlay"></div>
   </div>
 
@@ -76,6 +74,10 @@
       <div class="cta">
         <a class="btn primary" href="#projects">Explore My Work</a>
         <a class="btn ghost" href="#contact">Get in Touch</a>
+        <a class="intro-trigger" id="introTrigger" href="assets/portfolio-intro.mp4" data-portrait="assets/portfolio-intro-mobile.mp4">
+          <span class="intro-play-icon" aria-hidden="true"></span>
+          Play intro <span class="intro-duration">0:11</span>
+        </a>
       </div>
 
       <div class="social">
@@ -123,9 +125,9 @@
 
   <h2>Professional Experience</h2>
 
-  <div class="cards">
+  <div class="experience-grid">
 
-    <article class="card reveal">
+    <article class="card experience-role reveal">
       <div class="num" aria-hidden="true">ᚠ</div>
       <h3>Python Developer</h3>
       <p class="company">99MarketingServices</p>
@@ -143,46 +145,47 @@
       </div>
     </article>
 
-    <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚢ</div>
-      <h3>Software Development Intern</h3>
-      <p class="company">Sopra Steria India Limited</p>
+    <div class="experience-internships">
+      <article class="card reveal">
+        <div class="num" aria-hidden="true">ᚢ</div>
+        <h3>Software Development Intern</h3>
+        <p class="company">Sopra Steria India Limited</p>
 
-      <ul class="card-list">
-        <li>Worked on the backend and Gemini AI integration for a support dashboard.</li>
-        <li>Helped design support workflows.</li>
-      </ul>
-    </article>
+        <ul class="card-list">
+          <li>Worked on the backend and Gemini AI integration for a support dashboard.</li>
+          <li>Helped design support workflows.</li>
+        </ul>
+      </article>
 
-    <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚦ</div>
-      <h3>Machine Learning Intern</h3>
-      <p class="company">Plasmid Innovation</p>
+      <article class="card reveal">
+        <div class="num" aria-hidden="true">ᚦ</div>
+        <h3>Machine Learning Intern</h3>
+        <p class="company">Plasmid Innovation</p>
 
-      <ul class="card-list">
-        <li>Prepared customer reviews for NLP sentiment analysis.</li>
-        <li>Analyzed feedback patterns.</li>
-      </ul>
-    </article>
+        <ul class="card-list">
+          <li>Prepared customer reviews for NLP sentiment analysis.</li>
+          <li>Analyzed feedback patterns.</li>
+        </ul>
+      </article>
 
-    <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚨ</div>
-      <h3>Machine Learning Intern</h3>
-      <p class="company">Imarticus Learning</p>
+      <article class="card reveal">
+        <div class="num" aria-hidden="true">ᚨ</div>
+        <h3>Machine Learning Intern</h3>
+        <p class="company">Imarticus Learning</p>
 
-      <ul class="card-list">
-        <li>Built a rainfall prediction model.</li>
-        <li>Cleaned and prepared weather data.</li>
-      </ul>
-    </article>
+        <ul class="card-list">
+          <li>Built a rainfall prediction model.</li>
+          <li>Cleaned and prepared weather data.</li>
+        </ul>
+      </article>
+    </div>
 
-  </div>
+    <div class="education-block reveal">
+      <h3>Education</h3>
+      <p><strong>B.Tech, CSE (Artificial Intelligence & Machine Learning)</strong></p>
+      <p>Panipat Institute of Engineering and Technology (PIET) | 2022 – 2026</p>
+    </div>
 
-  <!-- Education Block -->
-  <div class="education-block reveal">
-    <h3>Education</h3>
-    <p><strong>B.Tech, CSE (Artificial Intelligence & Machine Learning)</strong></p>
-    <p>Panipat Institute of Engineering and Technology (PIET) | 2022 – 2026</p>
   </div>
 </section>
 
@@ -198,46 +201,52 @@
   <div class="skills-grid">
 
     <div class="skill-category reveal">
-      <h4>Languages</h4>
-      <div class="skill-health" aria-hidden="true">
-        <span class="skill-health-fill"></span>
+      <div class="skill-heading">
+        <h4 id="skill-languages">Languages</h4>
+        <span class="skill-score" aria-hidden="true">85%</span>
       </div>
+      <meter class="skill-health" min="0" max="100" value="85" aria-labelledby="skill-languages"></meter>
       <p>Python, JavaScript, TypeScript, C/C++, HTML, CSS</p>
     </div>
 
     <div class="skill-category reveal">
-      <h4>AI / ML</h4>
-      <div class="skill-health" aria-hidden="true">
-        <span class="skill-health-fill"></span>
+      <div class="skill-heading">
+        <h4 id="skill-ai-ml">AI / ML</h4>
+        <span class="skill-score" aria-hidden="true">82%</span>
       </div>
+      <meter class="skill-health" min="0" max="100" value="82" aria-labelledby="skill-ai-ml"></meter>
       <p>Machine Learning, NLP, scikit-learn, Pandas, NumPy, Gemini APIs, Prompt Engineering</p>
     </div>
 
     <div class="skill-category reveal">
-      <h4>Automation</h4>
-      <div class="skill-health" aria-hidden="true">
-        <span class="skill-health-fill"></span>
+      <div class="skill-heading">
+        <h4 id="skill-automation">Automation</h4>
+        <span class="skill-score" aria-hidden="true">92%</span>
       </div>
+      <meter class="skill-health" min="0" max="100" value="92" aria-labelledby="skill-automation"></meter>
       <p>Email, WhatsApp and SMS Outreach, OCR, Telinfy, REST APIs, Workflow Automation</p>
     </div>
 
     <div class="skill-category reveal">
-      <h4>Web & Tools</h4>
-      <div class="skill-health" aria-hidden="true">
-        <span class="skill-health-fill"></span>
+      <div class="skill-heading">
+        <h4 id="skill-web-tools">Web & Tools</h4>
+        <span class="skill-score" aria-hidden="true">86%</span>
       </div>
+      <meter class="skill-health" min="0" max="100" value="86" aria-labelledby="skill-web-tools"></meter>
       <p>React, Angular, Tailwind CSS, Git, GitHub, Vercel, Jupyter, Google Colab</p>
     </div>
 
     <div class="skill-category reveal">
-      <h4>Business</h4>
-      <div class="skill-health" aria-hidden="true">
-        <span class="skill-health-fill"></span>
+      <div class="skill-heading">
+        <h4 id="skill-business">Business</h4>
+        <span class="skill-score" aria-hidden="true">74%</span>
       </div>
+      <meter class="skill-health" min="0" max="100" value="74" aria-labelledby="skill-business"></meter>
       <p>Technical Recruitment, Client Communication, Requirement Gathering, Stakeholder Coordination</p>
     </div>
 
   </div>
+  <p class="skills-note">*scores based on self evaluation</p>
 </section>
 
 <!-- PROJECTS -->
@@ -441,6 +450,14 @@
   <p class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</p>
   <p>© <span id="year"></span> z9mb83. Engineered for impact.</p>
 </footer>
+
+<dialog class="intro-dialog" id="introDialog" aria-label="Portfolio intro">
+  <form class="intro-toolbar" method="dialog">
+    <button class="intro-close" autofocus>Skip intro</button>
+  </form>
+  <video class="intro-player" id="introPlayer" muted playsinline controls preload="none" aria-label="Norse portfolio intro"></video>
+  <p class="intro-status" id="introStatus" role="status" hidden>The intro couldn’t load. Skip to continue to the portfolio.</p>
+</dialog>
 
 <script src="script.js"></script>
 </body>
