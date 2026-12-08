@@ -26,11 +26,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 // Footer year
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
-// Keep the background video off touch and reduced-motion layouts.
+// Play the background video on every screen unless reduced motion is requested.
 const heroVideo = document.querySelector('.hero-media video');
 const introDialog = document.getElementById('introDialog');
 const introPlayer = document.getElementById('introPlayer');
-const desktopMotion = window.matchMedia('(min-width: 781px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const desktopMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
 function syncHeroVideo() {
   if (!desktopMotion.matches) {
@@ -77,37 +77,12 @@ function startIntro() {
     edgeFrame = extendEdges ? requestFrame(paintEdges) : undefined;
   }
 
+  let finished = false;
+  // Clean up directly: some mobile browsers never fire the dialog's close event.
   function closeIntro() {
+    if (finished) return;
+    finished = true;
     if (introDialog.open) introDialog.close();
-  }
-
-  function watchForStall() {
-    clearTimeout(bufferingTimeout);
-    bufferingTimeout = setTimeout(closeIntro, 12000);
-  }
-
-  // Esc or the Skip button ends the intro; it plays once per browser session.
-  introDialog.addEventListener('cancel', event => { event.preventDefault(); closeIntro(); });
-  document.getElementById('introSkip')?.addEventListener('click', closeIntro);
-  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-  introPlayer.addEventListener('waiting', watchForStall);
-  introPlayer.addEventListener('playing', () => clearTimeout(bufferingTimeout));
-  introPlayer.addEventListener('error', closeIntro);
-
-  introPlayer.addEventListener('timeupdate', () => {
-    // Buffer the desktop background after the intro reaches its dragon shot.
-    if (introPlayer.currentTime < 5.65 || !heroVideo || !desktopMotion.matches || heroVideo.hasAttribute('src')) return;
-    heroVideo.preload = 'auto';
-    heroVideo.src = heroVideo.dataset.src;
-  });
-
-  introPlayer.addEventListener('ended', () => {
-    // Continue the desktop background at the last frame shown in the intro.
-    if (heroVideo?.readyState >= 1 && desktopMotion.matches) heroVideo.currentTime = 6.6;
-    closeIntro();
-  });
-
-  introDialog.addEventListener('close', () => {
     clearTimeout(bufferingTimeout);
     needsEdgeFill.removeEventListener('change', updateFraming);
     if (edgeFrame !== undefined) cancelFrame(edgeFrame);
@@ -115,7 +90,49 @@ function startIntro() {
     introPlayer.removeAttribute('src');
     introPlayer.load();
     if (heroVideo) syncHeroVideo();
-  }, { once: true });
+  }
+
+  function watchForStall() {
+    clearTimeout(bufferingTimeout);
+    bufferingTimeout = setTimeout(closeIntro, 12000);
+  }
+
+  // Esc or the Skip button ends the intro; once it has played it stays off for this tab.
+  introDialog.addEventListener('cancel', event => { event.preventDefault(); closeIntro(); });
+  document.getElementById('introSkip')?.addEventListener('click', closeIntro);
+  introPlayer.addEventListener('waiting', watchForStall);
+  introPlayer.addEventListener('playing', () => {
+    clearTimeout(bufferingTimeout);
+    introDialog.classList.remove('needs-tap');
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  });
+
+  // Phones in low-power or data-saver mode block autoplay: wait for a tap instead of skipping.
+  function askForTap() {
+    clearTimeout(bufferingTimeout);
+    introDialog.classList.add('needs-tap');
+    bufferingTimeout = setTimeout(closeIntro, 15000);
+  }
+  introDialog.addEventListener('click', event => {
+    if (!introDialog.classList.contains('needs-tap') || event.target.closest('#introSkip')) return;
+    introPlayer.play().catch(closeIntro);
+  });
+  introPlayer.addEventListener('error', closeIntro);
+
+  introPlayer.addEventListener('timeupdate', () => {
+    // Buffer the background after the intro reaches its dragon shot.
+    if (introPlayer.currentTime < 5.65 || !heroVideo || !desktopMotion.matches || heroVideo.hasAttribute('src')) return;
+    heroVideo.preload = 'auto';
+    heroVideo.src = heroVideo.dataset.src;
+  });
+
+  introPlayer.addEventListener('ended', () => {
+    // Continue the background at the last frame shown in the intro.
+    if (heroVideo?.readyState >= 1 && desktopMotion.matches) heroVideo.currentTime = 6.6;
+    closeIntro();
+  });
+
+  introDialog.addEventListener('close', closeIntro, { once: true });
 
   introDialog.showModal();
   needsEdgeFill.addEventListener('change', updateFraming);
@@ -123,7 +140,7 @@ function startIntro() {
   introPlayer.muted = true;
   introPlayer.src = portrait ? introPlayer.dataset.portrait : introPlayer.dataset.landscape;
   watchForStall();
-  introPlayer.play().catch(closeIntro);
+  introPlayer.play().catch(askForTap);
 }
 
 const page = document.documentElement;

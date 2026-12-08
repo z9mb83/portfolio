@@ -370,7 +370,7 @@ h2::after{ content:"";position:absolute;left:0;bottom:0;width:80px;height:4px; b
   }
   .nav nav a { flex: 0 0 auto; padding: 16px 6vw; border-bottom: 1px solid var(--line); }
   .scroll-hint{display:none}
-  .video-overlay { background: linear-gradient(180deg, rgba(4,6,10,0.85) 0%, rgba(4,6,10,0.95) 100%); }
+  .video-overlay { background: linear-gradient(180deg, rgba(4,6,10,0.55) 0%, rgba(4,6,10,0.78) 45%, rgba(4,6,10,0.92) 100%); }
   .hero {
     min-height: 100svh;
     padding: calc(var(--mobile-header-height) + clamp(14px, 5vw, 30px)) 6vw 68px;
@@ -522,4 +522,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-o
     content: "↓"; right: auto; left: 50%; top: auto; bottom: -34px; transform: translateX(-50%);
   }
   .craft-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Intro tap-to-play fallback when autoplay is blocked */
+.intro-dialog.needs-tap { cursor: pointer; }
+.intro-dialog.needs-tap::after {
+  content: "\25B6  Tap to play intro"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 14px 24px; border: 1px solid var(--ember); border-radius: 999px; background: rgba(4,6,10,.75);
+  color: #fff; font: 600 15px/1 var(--font-body); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; pointer-events: none; z-index: 3;
 }
