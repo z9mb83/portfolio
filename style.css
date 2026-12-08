@@ -441,3 +441,85 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ice); outline-o
   .experience-internships .num { inset: 11px 12px auto auto; font-size: 35px; }
   .experience-internships .card-list li:last-child { margin-bottom: 0; }
 }
+
+/* Intro skip */
+.intro-skip {
+  position: absolute; right: clamp(16px, 4vw, 40px); bottom: clamp(16px, 5vh, 44px); z-index: 2;
+  padding: 10px 18px; min-height: 44px; border: 1px solid rgba(255,255,255,.45); border-radius: 4px;
+  background: rgba(4,6,10,.55); color: #fff; font: 600 14px/1 var(--font-body); letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer; backdrop-filter: blur(6px); transition: all .2s;
+}
+.intro-skip:hover { border-color: var(--ember); background: rgba(255,107,53,.25); }
+
+/* Plain labels under the themed nav words */
+.nav nav a { text-align: center; line-height: 1.2; }
+.nav nav a small {
+  display: block; margin-top: 2px; font-size: 9px; letter-spacing: 1.5px; font-weight: 500;
+  color: var(--muted); opacity: .65; text-transform: uppercase;
+}
+@media (min-width: 781px) and (max-width: 1080px) {
+  .nav nav { gap: 12px; font-size: 12px; }
+  .logo span { display: none; }
+}
+@media (max-width: 780px) {
+  .nav nav a { text-align: left; display: flex; align-items: baseline; gap: 10px; }
+  .nav nav a small { display: inline; margin: 0; font-size: 11px; }
+}
+
+/* THE CRAFT: how I build AI systems */
+.craft-intro { max-width: 760px; color: #d1d5db; font-size: 19px; line-height: 1.7; margin: -8px 0 44px; }
+.pipeline {
+  list-style: none; counter-reset: stage;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 40px;
+}
+.stage {
+  counter-increment: stage; position: relative; display: flex; flex-direction: column;
+  padding: 26px 24px 22px; background: var(--panel); border: 1px solid var(--line);
+  border-top: 3px solid var(--ice-deep); border-radius: 8px; transition: border-color .3s, transform .3s;
+}
+.stage:hover { border-color: var(--ice); border-top-color: var(--ember); transform: translateY(-4px); }
+.stage-rune {
+  position: absolute; top: -22px; left: 20px; width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--bg); border: 2px solid var(--ice-deep); color: var(--ice);
+  font-family: 'Noto Sans Runic', 'Segoe UI Historic', sans-serif; font-size: 22px;
+}
+.stage:hover .stage-rune { border-color: var(--ember); color: var(--ember-hi); }
+.stage h3 { color: #fff; font-size: 20px; margin: 10px 0 10px; letter-spacing: .5px; }
+.stage h3::before { content: "0" counter(stage) " · "; color: var(--ember); font-family: var(--font-body); font-size: 14px; letter-spacing: 1px; }
+.stage p { color: var(--muted); font-size: 15px; line-height: 1.6; flex-grow: 1; margin-bottom: 16px; }
+.stage:not(:last-child)::after {
+  content: "→"; position: absolute; right: -31px; top: 50%; transform: translateY(-50%);
+  color: var(--ice); opacity: .55; font-size: 22px; pointer-events: none;
+}
+.stage:nth-child(3n)::after { content: none; }
+.proof { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.proof::before { content: "Built in"; color: var(--muted); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.proof a {
+  font-size: 12px; font-weight: 700; letter-spacing: .5px; padding: 4px 10px; border-radius: 20px;
+  color: var(--ember-hi); border: 1px solid rgba(255,107,53,.45); background: rgba(255,107,53,.08); transition: all .2s;
+}
+.proof a:hover { background: var(--ember); color: #fff; border-color: var(--ember); }
+
+.craft-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
+.stat { padding: 22px 20px; border: 1px solid var(--line); border-left: 3px solid var(--ember); border-radius: 8px; background: linear-gradient(135deg, rgba(0,210,255,.05), transparent 60%), var(--bg2); }
+.stat strong {
+  display: block; font-family: var(--font-subheading); font-size: clamp(28px, 3.2vw, 38px); line-height: 1.1; margin-bottom: 8px;
+  background: linear-gradient(90deg, #fff, var(--ice)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat span { color: var(--muted); font-size: 14px; line-height: 1.45; display: block; }
+.craft-belt { margin-top: 28px; color: var(--muted); font-size: 15px; max-width: 900px; }
+.craft-belt span { color: var(--ember); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin-right: 10px; }
+
+@media (max-width: 1000px) {
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage:nth-child(3n)::after { content: "→"; }
+  .stage:nth-child(2n)::after { content: none; }
+  .craft-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .stage:not(:last-child)::after, .stage:nth-child(3n):not(:last-child)::after, .stage:nth-child(2n):not(:last-child)::after {
+    content: "↓"; right: auto; left: 50%; top: auto; bottom: -34px; transform: translateX(-50%);
+  }
+  .craft-stats { grid-template-columns: minmax(0, 1fr); }
+}

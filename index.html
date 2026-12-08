@@ -11,7 +11,7 @@
   html.intro-pending body { visibility: hidden; }
 </style>
 <script>
-  if (typeof HTMLDialogElement !== 'undefined' && (!location.hash || location.hash === '#home') &&
+  if (typeof HTMLDialogElement !== 'undefined' && !(function () { try { return sessionStorage.getItem('introSeen'); } catch (e) { return null; } })() && (!location.hash || location.hash === '#home') &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const page = document.documentElement;
     page.classList.add('intro-pending');
@@ -19,29 +19,49 @@
   }
 </script>
 
-<link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=17F7OXLi4ZFqXFkFjgIPfwFyo90crs_Lh&amp;sz=w1000" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="canonical" href="https://z9mb83.github.io/portfolio/" />
+<meta name="theme-color" content="#04060a" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Aryan’s Forge" />
+<meta property="og:title" content="Aryan’s Forge | Python Development &amp; AI Automation" />
+<meta property="og:description" content="AI agents and RAG, multi-channel outreach automation and business websites, built with LangGraph, Supabase, Next.js and Python." />
+<meta property="og:url" content="https://z9mb83.github.io/portfolio/" />
+<meta property="og:image" content="https://z9mb83.github.io/portfolio/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Aryan’s Forge: Python and AI automation portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Aryan’s Forge | Python Development &amp; AI Automation" />
+<meta name="twitter:description" content="AI agents and RAG, multi-channel outreach automation and business websites." />
+<meta name="twitter:image" content="https://z9mb83.github.io/portfolio/assets/og-image.jpg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Aryan","alternateName":"z9mb83","url":"https://z9mb83.github.io/portfolio/","jobTitle":"Python Developer, AI Automation","sameAs":["https://github.com/z9mb83","https://www.linkedin.com/in/aryanp070704140505/"]}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=forge-dec26" />
+<link rel="stylesheet" href="style.css?v=craft-1" />
 </head>
 <body>
 
 <header class="nav">
   <a class="logo" href="#home">
-    <img src="https://drive.google.com/thumbnail?id=17F7OXLi4ZFqXFkFjgIPfwFyo90crs_Lh&amp;sz=w1000" alt="z9mb83 Logo" class="logo-img" />
+    <img src="assets/logo.webp" alt="z9mb83 Logo" class="logo-img" />
     <span>z9mb83</span>
   </a>
   <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
   <nav id="menu">
-    <a href="#home" aria-label="Hall (home)">Hall</a>
-    <a href="#about" aria-label="Maker (about Aryan)">Maker</a>
-    <a href="#experience" aria-label="Saga (work experience)">Saga</a>
-    <a href="#lore" aria-label="Lore (education)">Lore</a>
-    <a href="#skills" aria-label="Arsenal (skills)">Arsenal</a>
-    <a href="#projects" aria-label="Forge (projects)">Forge</a>
-    <a href="#contact" aria-label="Raven (contact)">Raven</a>
+    <a href="#home" aria-label="Hall (home)">Hall<small>Home</small></a>
+    <a href="#about" aria-label="Maker (about Aryan)">Maker<small>About</small></a>
+    <a href="#experience" aria-label="Saga (work experience)">Saga<small>Work</small></a>
+    <a href="#lore" aria-label="Lore (education)">Lore<small>Education</small></a>
+    <a href="#skills" aria-label="Arsenal (skills)">Arsenal<small>Skills</small></a>
+    <a href="#craft" aria-label="Craft (how I build AI systems)">Craft<small>AI Systems</small></a>
+    <a href="#projects" aria-label="Forge (projects)">Forge<small>Projects</small></a>
+    <a href="#contact" aria-label="Raven (contact)">Raven<small>Contact</small></a>
   </nav>
 </header>
 
@@ -56,7 +76,7 @@
 
   <!-- Logo Watermark -->
   <a href="#home" class="shield-watermark" aria-label="Return to the Hall (top of page)">
-    <img src="https://drive.google.com/thumbnail?id=17F7OXLi4ZFqXFkFjgIPfwFyo90crs_Lh&amp;sz=w1000" alt="" />
+    <img src="assets/logo.webp" alt="" />
   </a>
 
   <svg class="peaks" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
@@ -264,6 +284,66 @@
 
   </div>
   <p class="skills-note">*scores based on self evaluation</p>
+</section>
+
+<!-- AI SYSTEMS -->
+<section id="craft" class="block craft" aria-labelledby="craft-title">
+  <p class="label">
+    <span class="rune" aria-hidden="true">ᚱ</span>
+    The Craft
+  </p>
+
+  <h2 id="craft-title">How I Build AI Systems</h2>
+
+  <p class="craft-intro reveal">The model plans, routes and explains. Code computes, validates and decides what data can be seen. Every stage below is running in a real project, and each one links to it.</p>
+
+  <ol class="pipeline">
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚠ</span>
+      <h3>Ingest</h3>
+      <p>PDF, Word, CSV and Excel are split into page- and section-bounded chunks. Data-quality problems are flagged before import and never silently fixed.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a></div>
+    </li>
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚢ</span>
+      <h3>Retrieve</h3>
+      <p>Hybrid search: full-text or BM25 plus vector embeddings (pgvector, bge-m3, MiniLM), fused with Reciprocal Rank Fusion.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">INDUS</a></div>
+    </li>
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚦ</span>
+      <h3>Reason</h3>
+      <p>LangGraph state machines: a supervisor routes each question to specialist agents, with checkpoints so interrupted runs resume and critic loops stay bounded.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">INDUS</a></div>
+    </li>
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚨ</span>
+      <h3>Act Safely</h3>
+      <p>The model never writes SQL or draws geometry. It fills typed plans that code compiles, checks against an AST allowlist and runs read-only, or hands to a deterministic solver.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a><a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">INDUS</a></div>
+    </li>
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚱ</span>
+      <h3>Verify</h3>
+      <p>Every quoted passage is checked word for word against its source, and answers that can't be verified are hidden. Every number traces back to an executed query.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a></div>
+    </li>
+    <li class="stage reveal">
+      <span class="stage-rune" aria-hidden="true">ᚲ</span>
+      <h3>Evaluate</h3>
+      <p>Benchmarks for routing, SQL and retrieval, re-run after every prompt change, with run-to-run variance measured instead of guessed.</p>
+      <div class="proof"><a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">INTELLIQ</a></div>
+    </li>
+  </ol>
+
+  <div class="craft-stats" role="list">
+    <div class="stat reveal" role="listitem"><strong>119/125</strong><span>routing questions sent to the right agent</span></div>
+    <div class="stat reveal" role="listitem"><strong>95%</strong><span>exact answers on an 80-question SQL benchmark</span></div>
+    <div class="stat reveal" role="listitem"><strong>37/41</strong><span>end-to-end questions on a messy mixed corpus</span></div>
+    <div class="stat reveal" role="listitem"><strong>300 → 3</strong><span>candidate layouts solved and scored per INDUS plan</span></div>
+  </div>
+
+  <p class="craft-belt reveal"><span>Runs on free tiers</span> Cloudflare Workers AI, Groq, OpenRouter and Ollama behind fallback chains, with daily budgets, rate limits and a rule-based fallback when no model answers.</p>
 </section>
 
 <!-- PROJECTS -->
@@ -506,7 +586,7 @@
   <div class="border" aria-hidden="true"></div>
 
   <img
-    src="https://drive.google.com/thumbnail?id=17F7OXLi4ZFqXFkFjgIPfwFyo90crs_Lh&amp;sz=w1000"
+    src="assets/logo.webp"
     alt="Z9MB83 Logo"
     class="footer-shield"
   />
@@ -520,8 +600,9 @@
   <video class="intro-player" id="introPlayer" muted playsinline disablepictureinpicture disableremoteplayback
     preload="none" data-landscape="assets/portfolio-intro.mp4" data-portrait="assets/portfolio-intro-mobile.mp4"
     aria-label="Norse portfolio prologue"></video>
+  <button type="button" class="intro-skip" id="introSkip">Skip intro ›</button>
 </dialog>
 
-<script src="script.js?v=fullscreen-prologue"></script>
+<script src="script.js?v=craft-1"></script>
 </body>
 </html>

@@ -86,7 +86,10 @@ function startIntro() {
     bufferingTimeout = setTimeout(closeIntro, 12000);
   }
 
-  introDialog.addEventListener('cancel', event => event.preventDefault());
+  // Esc or the Skip button ends the intro; it plays once per browser session.
+  introDialog.addEventListener('cancel', event => { event.preventDefault(); closeIntro(); });
+  document.getElementById('introSkip')?.addEventListener('click', closeIntro);
+  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
   introPlayer.addEventListener('waiting', watchForStall);
   introPlayer.addEventListener('playing', () => clearTimeout(bufferingTimeout));
   introPlayer.addEventListener('error', closeIntro);
