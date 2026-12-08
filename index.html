@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aryan’s Forge | Python Development &amp; AI Automation</title>
-<meta name="description" content="Aryan’s Forge brings together Python automation, AI applications, business websites, and outreach systems." />
+<meta name="description" content="Aryan’s Forge brings together Python automation, AI agents and RAG applications, business websites, and outreach systems." />
 <style>
   html.intro-pending { background: #000; }
   html.intro-pending body { visibility: hidden; }
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=fullscreen-prologue" />
+<link rel="stylesheet" href="style.css?v=forge-dec26" />
 </head>
 <body>
 
@@ -82,7 +82,7 @@
 
       <h1>BUILD.<br>AUTOMATE.<br><span class="flame">SCALE.</span></h1>
 
-      <p class="lead">I forge Python tools, AI apps, and business websites. My work spans outreach, API integrations, OCR, and Gemini AI to streamline everyday workflows.</p>
+      <p class="lead">I forge Python tools, AI apps, and business websites. My work spans AI agents and RAG, multi-channel outreach, API integrations, and OCR to streamline everyday workflows.</p>
 
       <div class="cta">
         <a class="btn primary" href="#projects" aria-label="See the Forge (projects)">See the Forge</a>
@@ -113,7 +113,7 @@
       <span class="t">AI &amp; Machine Learning</span>
       <span class="t">Full-Stack Development</span>
       <span class="t">Connected APIs</span>
-      <span class="t">Gemini AI</span>
+      <span class="t">AI Agents &amp; RAG</span>
     </div>
   </div>
 </section>
@@ -136,8 +136,10 @@
 
       <ul class="card-list">
         <li>Built and launched the 99MarketingServices and Shaadi Bells websites.</li>
-        <li>Created one tool for email and WhatsApp outreach.</li>
+        <li>Built the Automation Control Centre: AI-drafted email and WhatsApp outreach for five brands, with a Next.js dashboard for sending, inbox and reports.</li>
         <li>Put OCR and Telinfy to work in an SMS outreach tool.</li>
+        <li>Moving the outreach data from Google Sheets to Supabase so the dashboard stays fast.</li>
+        <li>Built internal tools: a task tracker, an ad and caption generator, and an Instagram comment-to-DM bot.</li>
         <li>Took manual steps out of workflows with Python and APIs.</li>
         <li>Supported technical hiring and kept in touch with clients.</li>
       </ul>
@@ -230,7 +232,7 @@
         <span class="skill-score" aria-hidden="true">82%</span>
       </div>
       <meter class="skill-health" min="0" max="100" value="82" aria-labelledby="skill-ai-ml"></meter>
-      <p>Machine Learning, NLP, scikit-learn, Pandas, NumPy, Gemini APIs, Prompt Engineering</p>
+      <p>LangGraph agents, RAG and hybrid search, pgvector, Machine Learning, NLP, PyTorch, scikit-learn, Pandas, OpenAI, Gemini, Groq and Cloudflare Workers AI, Prompt Engineering</p>
     </div>
 
     <div class="skill-category reveal">
@@ -239,7 +241,7 @@
         <span class="skill-score" aria-hidden="true">92%</span>
       </div>
       <meter class="skill-health" min="0" max="100" value="92" aria-labelledby="skill-automation"></meter>
-      <p>Email, WhatsApp and SMS Outreach, OCR, Telinfy, REST APIs, Workflow Automation</p>
+      <p>Email, WhatsApp and SMS Outreach, Google Apps Script, Meta WhatsApp &amp; Instagram APIs, OCR, Telinfy, Cloud Run, REST APIs</p>
     </div>
 
     <div class="skill-category reveal">
@@ -248,7 +250,7 @@
         <span class="skill-score" aria-hidden="true">86%</span>
       </div>
       <meter class="skill-health" min="0" max="100" value="86" aria-labelledby="skill-web-tools"></meter>
-      <p>React, Angular, Tailwind CSS, Git, GitHub, Vercel, Jupyter, Google Colab</p>
+      <p>Next.js, React, Angular, Tailwind CSS, Supabase, PostgreSQL, Git, GitHub, Vercel, Jupyter, Google Colab</p>
     </div>
 
     <div class="skill-category reveal">
@@ -277,20 +279,67 @@
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚠ</div>
-      <h3>Automation Control Centre</h3>
+      <h3>INTELLIQ</h3>
 
-      <p>Forged one outreach platform for email, WhatsApp, and SMS, with OCR for data extraction and Telinfy for SMS. Its Vercel dashboard brings campaign reports, WhatsApp messages, and incoming replies into one place so teams can respond there.</p>
+      <p>An evidence-first AI analyst for small businesses. Ask a question in plain language and LangGraph agents route it to validated, read-only SQL over your spreadsheets or to hybrid RAG over your documents, with every number traced to a query and every quote checked against its source.</p>
 
       <div class="stack">
-        <span>Python</span>
-        <span>Vercel</span>
-        <span>OCR</span>
-        <span>Telinfy</span>
+        <span>Next.js</span>
+        <span>Supabase</span>
+        <span>pgvector</span>
+        <span>LangGraph</span>
+        <span>Workers AI</span>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/z9mb83/intelliq-showcase" target="_blank" rel="noopener">View Showcase</a>
+        <a href="https://intelliq-kohl.vercel.app" target="_blank" rel="noopener">Try It Live</a>
       </div>
     </article>
 
     <article class="card reveal">
       <div class="num" aria-hidden="true">ᚢ</div>
+      <h3>Automation Control Centre</h3>
+
+      <p>Runs cold email and WhatsApp outreach for five brands. OpenAI drafts the emails, which go out from rotating Gmail senders through a Cloud Run job, and WhatsApp sends approved Meta templates. A Next.js dashboard handles uploads, sending, a shared inbox and reports. The data is moving from Google Sheets to Supabase.</p>
+
+      <div class="stack">
+        <span>Apps Script</span>
+        <span>Cloud Run</span>
+        <span>OpenAI</span>
+        <span>Meta WhatsApp API</span>
+        <span>Next.js</span>
+        <span>Supabase</span>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/z9mb83/unified-communication-automation" target="_blank" rel="noopener">View Code</a>
+        <a href="https://github.com/z9mb83/automation-dashboard" target="_blank" rel="noopener">Dashboard Code</a>
+        <a href="https://automation-dashboard-pi-ten.vercel.app" target="_blank" rel="noopener">Open Dashboard</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="num" aria-hidden="true">ᚦ</div>
+      <h3>INDUS AI</h3>
+
+      <p>Describe a home in plain English and INDUS draws it: walls, doors, windows, furniture, parking and lawn. LangGraph agents and RAG over building norms turn the brief into constraints, a deterministic solver gives three scored variants to compare, and a chat refines them.</p>
+
+      <div class="stack">
+        <span>Next.js</span>
+        <span>TypeScript</span>
+        <span>LangGraph</span>
+        <span>RAG</span>
+        <span>Groq</span>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="num" aria-hidden="true">ᚨ</div>
       <h3>Task Tracker</h3>
 
       <p>Gives each role its own view of the work through a ticketing system built on Google Sheets and Apps Script. Automated approvals and location-verified attendance cut manual admin time by 80%.</p>
@@ -308,29 +357,10 @@
     </article>
 
     <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚦ</div>
-      <h3>Unified Communication Automation</h3>
-
-      <p>Brings outreach for five brands under one roof. The Next.js dashboard uses AI to draft messages and provides tracking and analytics across channels.</p>
-
-      <div class="stack">
-        <span>Next.js</span>
-        <span>Python</span>
-        <span>Cloud Run</span>
-        <span>OpenAI</span>
-      </div>
-
-      <div class="links">
-        <a href="https://github.com/z9mb83/unified-communication-automation" target="_blank" rel="noopener">View Code</a>
-        <a href="https://automation-dashboard-pi-ten.vercel.app" target="_blank" rel="noopener">Open Dashboard</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚨ</div>
+      <div class="num" aria-hidden="true">ᚱ</div>
       <h3>OCR Vision</h3>
 
-      <p>Turns classified ads into an outreach workflow. OpenAI Vision reads the ads and extracts contact details, then the pipeline triggers compliant SMS outreach.</p>
+      <p>Turns newspaper classified ads into an outreach workflow. OpenAI Vision reads the ads and extracts contact details, then the pipeline sends compliant SMS through Telinfy in automatic batches.</p>
 
       <div class="stack">
         <span>Apps Script</span>
@@ -344,7 +374,38 @@
     </article>
 
     <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚱ</div>
+      <div class="num" aria-hidden="true">ᚲ</div>
+      <h3>Ad &amp; Caption Generator</h3>
+
+      <p>Writes and repairs matrimonial profile ads and Instagram captions straight from a Google Sheet. Code assembles a fixed structure, the AI writes only the personal lines, and every answer is checked for gender, ages and placeholders before it is used.</p>
+
+      <div class="stack">
+        <span>Apps Script</span>
+        <span>OpenAI</span>
+        <span>Gemini</span>
+        <span>Claude</span>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/z9mb83/Caption" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="num" aria-hidden="true">ᚷ</div>
+      <h3>Instagram Comment-to-DM Bot</h3>
+
+      <p>A comment-to-DM tool built only on Meta's official Instagram API. When someone comments a reel's keyword, it replies publicly, asks them to follow, checks that they really do, then sends the reel's link. Adding a brand takes one sheet row, no code change.</p>
+
+      <div class="stack">
+        <span>Instagram API</span>
+        <span>Vercel</span>
+        <span>Google Sheets</span>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <div class="num" aria-hidden="true">ᚹ</div>
       <h3>GODFATHER</h3>
 
       <p>Shapes rough tales into professionally formatted screenplays in multiple languages using a fine-tuned Llama-3.1-8B model.</p>
@@ -362,24 +423,7 @@
     </article>
 
     <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚲ</div>
-      <h3>unlikeall</h3>
-
-      <p>Handles browser work through human-like automation, with a Flask API for secure remote control.</p>
-
-      <div class="stack">
-        <span>Python</span>
-        <span>Selenium</span>
-        <span>Flask</span>
-      </div>
-
-      <div class="links">
-        <a href="https://github.com/z9mb83/unlikeall" target="_blank" rel="noopener">View Code</a>
-      </div>
-    </article>
-
-    <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚷ</div>
+      <div class="num" aria-hidden="true">ᚺ</div>
       <h3>Lane Detection</h3>
 
       <p>Reads the road in real time. A U-Net with a ResNet-18 encoder identifies lanes in video for autonomous driving.</p>
@@ -396,19 +440,19 @@
     </article>
 
     <article class="card reveal">
-      <div class="num" aria-hidden="true">ᚹ</div>
-      <h3>INDUS AI</h3>
+      <div class="num" aria-hidden="true">ᚾ</div>
+      <h3>unlikeall</h3>
 
-      <p>Describe the rooms and space you need, and this generative AI tool turns those requirements into a structured architectural floor plan.</p>
+      <p>Handles browser work through human-like automation, with a Flask API for secure remote control.</p>
 
       <div class="stack">
-        <span>Next.js</span>
-        <span>TypeScript</span>
-        <span>Tailwind</span>
+        <span>Python</span>
+        <span>Selenium</span>
+        <span>Flask</span>
       </div>
 
       <div class="links">
-        <a href="https://github.com/z9mb83/INDUS" target="_blank" rel="noopener">View Code</a>
+        <a href="https://github.com/z9mb83/unlikeall" target="_blank" rel="noopener">View Code</a>
       </div>
     </article>
 
@@ -416,7 +460,7 @@
       <div class="num" aria-hidden="true">ᛉ</div>
       <h3>VINCERA</h3>
 
-      <p>A dating platform concept in development that puts compatibility first through verified profiles and curated algorithmic matches.</p>
+      <p>A dating platform concept that puts compatibility first through verified profiles and curated algorithmic matches.</p>
 
       <div class="stack">
         <span>Next.js</span>
@@ -441,7 +485,7 @@
 
   <h2>Send a Raven</h2>
 
-  <p class="lead small">I’m open to senior automation roles, AI consulting, and full-stack projects where the work makes a difference.</p>
+  <p class="lead small">I’m open to AI and automation engineering roles, AI consulting, and full-stack projects where the work makes a difference.</p>
 
   <div class="contact">
     <a class="btn primary" href="mailto:aryansingh070704@gmail.com">Email Aryan</a>
